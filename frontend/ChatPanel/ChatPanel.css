@@ -1,0 +1,389 @@
+/* ================= 基础作用域与样式 ================= */
+.data-scope {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e6eaf2;
+  --primary: #1677ff;
+  --chip: #f2f8ff;
+  --ai-bubble: #f5f6f8;
+  --me-bubble: #ebf3ff;
+  --success: #22c55e;
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --focus: rgba(22, 119, 255, 0.35);
+  --container-px: 24px;
+  --sidebar-w: 232px;
+
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.data-scope *,
+.data-scope *::before,
+.data-scope *::after { box-sizing: border-box; }
+
+.data-scope button,
+.data-scope input,
+.data-scope select,
+.data-scope textarea { font: inherit; color: inherit; }
+.data-scope button { cursor: pointer; background: transparent; border: none; }
+
+/* ================= 布局与基础块 ================= */
+.data-scope .da-main { min-width: 0; }
+.data-scope .da-hero { text-align: center; padding: 8px 0 16px; }
+.data-scope .da-hero-title { font-size: 32px; font-weight: 700; margin: 8px 0 6px; }
+.data-scope .da-hero-sub { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* 输入卡片（默认值，稍后会覆盖为“无边框悬空”） */
+.data-scope .da-input-card {
+  position: relative;
+  margin: 12px 0 10px;
+  width: 100%;
+  min-height: 160px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 14px 14px 72px;
+}
+.data-scope .da-input-card--large { width: 100%; }
+
+.data-scope .da-input {
+  width: 100%;
+  min-height: 96px;
+  max-height: 220px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+.data-scope .da-input:focus { border-color: #cfe0ff; box-shadow: 0 0 0 3px var(--focus); }
+
+.data-scope .da-input-tools {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.data-scope .da-input-left { display: inline-flex; align-items: center; gap: 10px; }
+
+.data-scope .da-select { position: relative; display: inline-flex; align-items: center; }
+.data-scope .da-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 32px;
+  padding: 0 28px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.data-scope .da-select select:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); border-color: var(--primary); }
+.data-scope .da-select-caret { position: absolute; right: 8px; pointer-events: none; color: var(--muted); }
+
+.data-scope .da-chip-toggle {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+.data-scope .da-chip-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+
+.data-scope .da-tools { margin-top: 12px; }
+.data-scope .da-tabs { display: inline-flex; gap: 12px; border-bottom: 1px solid var(--line); }
+.data-scope .da-tab { position: relative; padding: 8px 2px; font-weight: 600; color: #475569; }
+.data-scope .da-tab.is-active { color: var(--primary); }
+.data-scope .da-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primary); border-radius: 2px; }
+
+.data-scope .da-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.data-scope .da-card { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); padding: 14px; }
+.data-scope .da-entry-top { font-size: 13px; color: #616e7c; margin-bottom: 10px; }
+
+/* ================= 覆盖：跨列 + 居中悬空 + 无边框 + 65%~75%宽度 ================= */
+
+/* ChatPanel 占中+右列 */
+.page-layout > .chat-panel {
+  grid-column: 2 / -1;
+  min-width: 0;
+  /* ★ 去掉最外层边框/阴影（某些框架可能给容器默认边框/阴影） */
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* 主内容容器：宽度为除 Sidebar 外可用区的 65%~75%，默认 72%，并居中 */
+.page-layout > .chat-panel .da-main {
+  --content-pct: 72%;
+  width: clamp(65%, var(--content-pct), 75%);
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+  max-width: none;
+  /* ★ 确保主容器本身也没有边框（彻底去掉最外层边框感） */
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent;
+}
+
+/* 标题居中 */
+.chat-panel .da-hero { text-align: center; }
+
+/* 卡片/输入卡：无边框 + 柔和悬浮阴影 + 圆角 */
+.chat-panel .da-input-card,
+.chat-panel .da-card {
+  border: none !important;
+  background: #fff;
+  box-shadow:
+    0 12px 28px rgba(17, 24, 39, 0.06),
+    0 2px 4px rgba(17, 24, 39, 0.03);
+  border-radius: 14px;
+}
+.chat-panel .da-input-card { padding: 16px 16px 72px; }
+
+/* 文本域弱化边线（可以保留，也可设为完全无边） */
+.chat-panel .da-input {
+  border: none;
+  box-shadow: inset 0 0 0 1px #eef2f7; /* 如需完全无边，改为：box-shadow: none; */
+  background: #fff;
+}
+
+/* Tabs 去掉底线 */
+.chat-panel .da-tabs { border-bottom: none; }
+
+/* 轻量化芯片/选择器边界 */
+.chat-panel .da-select select,
+.chat-panel .da-chip-toggle {
+  border: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* 激活 tab 仅保留底部小条 */
+.chat-panel .da-tab.is-active::after { height: 2px; }
+
+/* 作为网格项时可收缩 */
+.page-layout > .data-scope { min-width: 0; }
+
+/* 窄屏适配 */
+@media (max-width: 1000px) {
+  .page-layout > .chat-panel .da-main {
+    width: 100%;
+    padding: 8px 16px 28px;
+  }
+}
+
+/* === 恢复圆形蓝底发送按钮（强覆盖） === */
+.chat-panel .da-send-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--primary) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px rgba(22, 119, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, box-shadow 0.2s ease;
+}
+
+.chat-panel .da-send-button:hover { transform: translateY(-1px); }
+.chat-panel .da-send-button:active { transform: translateY(0); }
+.chat-panel .da-send-button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+
+/* 图标尺寸（可按需微调） */
+.chat-panel .da-send-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 确保工具栏在输入卡片的底部、按钮在最右侧 */
+.chat-panel .da-input-tools {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 左侧控件在左，发送按钮在右 */
+  pointer-events: auto;
+}
+
+/* 让卡片按钮占满网格单元并左对齐文本 */
+.data-scope .da-entry-btn { display: block; width: 100%; text-align: left; }
+/* 焦点可见：保留原有悬浮阴影的同时给可访问性高亮 */
+.data-scope .da-entry-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus), 0 12px 28px rgba(17,24,39,0.06), 0 2px 4px rgba(17,24,39,0.03); }
+
+/* “猜你想问”标题 + 换一换按钮在同一行，左右分布 */
+.data-scope .da-tools-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 换一换按钮复用芯片样式，仅作语义标记，可按需再补充样式 */
+.data-scope .da-refresh-btn {
+  /* 目前主要是作为标识类名使用，具体视觉继承 .da-chip-toggle */
+}
+
+.chat-toggle-btn {
+  min-width: 120px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.chat-toggle-btn.is-active {
+  background: var(--blue, #1677ff);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* ===== 高级设置区域 ===== */
+
+.chat-panel .da-advanced {
+  margin-top: 16px;
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.chat-panel .da-advanced-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.chat-panel .da-advanced-body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-panel .da-advanced-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 6px;
+}
+
+.chat-panel .da-advanced-label {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.chat-panel .da-advanced-input-wrap {
+  min-width: 0;
+}
+
+.chat-panel .da-advanced-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  background: #f9fafb;
+}
+
+.chat-panel .da-advanced-input:focus-visible {
+  outline: none;
+  border-color: #cfe0ff;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.chat-panel .da-advanced-input:read-only {
+  background: #f9fafb;
+}
+
+.chat-panel .da-advanced-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.chat-panel .da-advanced-edit-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+}
+
+.chat-panel .da-advanced-edit-btn:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.chat-panel .da-advanced-confirm,
+.chat-panel .da-advanced-cancel {
+  min-width: 64px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* 右侧区域内容过长时允许自身滚动，出现滚动条 */
+.page-layout > .chat-panel {
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+/* ===== system_prompt 多行输入专用样式 ===== */
+
+.chat-panel .da-advanced-input--multiline {
+  /* 更高的默认高度 */
+  height: auto;
+  min-height: 140px;
+
+  /* 保持与单行输入一致的整体风格 */
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 1.5;
+
+  /* 允许用户手动拉伸高度 */
+  resize: vertical;
+
+  /* 文本过长时在内部右侧出现滚动条 */
+  overflow-y: auto;
+
+  /* 显式保留换行（\n），并自动换行 */
+  white-space: pre-wrap;
+}

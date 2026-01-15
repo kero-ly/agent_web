@@ -1,0 +1,588 @@
+.page-layout > .upload-panel {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+
+/* 页面铺满与基础布局 */
+.upload-panel {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px;
+  background: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title-toggle button + button {
+  margin-left: 10px;
+}
+
+h2 {
+  font-size: 24px;
+  margin-top: 10px;
+}
+
+/* 导入栏：左按钮，右筛选 */
+.import-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.filters select,
+.filters input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  color: #999;
+}
+
+.filters input {
+  width: 200px;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-container input {
+  padding-right: 30px;
+}
+
+.upload-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+  margin-top: 8px;
+  overflow-x: auto; /* 地址列过长时允许横向滚动 */
+}
+
+/* 默认：文件表（4 列等分） */
+.upload-table .table-head,
+.upload-table .table-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 文件：4 等分 */
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.upload-table:has(.col.ip) .table-head,
+.upload-table:has(.col.ip) .table-row {
+  grid-template-columns: repeat(8, 1fr);  /* 数据库：8 等分 */
+}
+
+.upload-table .table-head {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  color: #475569;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.upload-table .table-row {
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #0f172a;
+}
+.upload-table .table-row:hover { background: #fafcff; }
+
+/* 允许列在等分网格下收缩，避免被内容撑开 */
+.upload-table .table-head .col,
+.upload-table .table-row .col {
+  min-width: 0;
+}
+
+.upload-table .col.title,
+.upload-table .col.type,
+.upload-table .col.port,
+.upload-table .col.database,
+.upload-table .col.tableName,
+.upload-table .col.ip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-table .col.ip { max-width: 100%; }
+
+.upload-table .col.time {
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 操作列保持不换行，但不设最小宽度以保证等分效果 */
+.upload-table .col.action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* —— 自定义按钮 —— */
+.toggle-btn{
+  min-width: 120px; height: 30px; border: none; outline: none; border-radius: 8px; background: transparent;
+  color: #111827; font-weight: 600; cursor: pointer; transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+}
+.toggle-btn.is-active{ background: var(--blue, #1677ff); color: #fff; box-shadow: 0 6px 16px rgba(22,119,255,0.25); }
+
+.upload-btn{
+  min-width: 120px; height: 30px; border: none; outline: none; border-radius: 8px; background: transparent;
+  color: #111827; font-weight: 600; cursor: pointer; transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+  background: var(--blue, #1677ff); color: #fff; box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+.btn.icon {
+  border: none;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease, transform .05s ease;
+}
+.btn.icon:hover { background: #f6f8fb; }
+.btn.icon:active { transform: scale(0.98); }
+.btn.icon:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+/* ===================== 上传弹框 ===================== */
+
+.upload-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.upload-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+  padding: 20px 24px 16px;
+  width: 820px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+.upload-modal-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.upload-modal-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.upload-dropzone {
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f9fafb;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.upload-dropzone-inner {
+  text-align: center;
+  max-width: 360px;
+}
+
+.upload-dropzone-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.upload-dropzone-text {
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.upload-modal-link {
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.upload-dropzone-tip {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.upload-dropzone.is-dragover {
+  border-color: var(--blue, #1677ff);
+  background: #eff6ff;
+}
+
+.upload-staging {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  height: 320px;
+  box-sizing: border-box;
+}
+
+.upload-staging-title {
+  padding: 0 16px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.upload-staging-list {
+  flex: 1;
+  padding: 0 16px;
+  overflow-y: auto;
+}
+
+.upload-staging-item {
+  padding: 10px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.upload-staging-item:last-child {
+  border-bottom: none;
+}
+
+.upload-staging-empty {
+  font-size: 13px;
+  color: #9ca3af;
+  padding: 10px 0;
+}
+
+.upload-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 960px) {
+  .upload-modal {
+    width: 100%;
+    margin: 0 12px;
+  }
+  .upload-modal-body {
+    grid-template-columns: 1fr;
+  }
+  .upload-staging {
+    height: 200px;
+  }
+  .upload-dropzone {
+    height: 220px;
+  }
+}
+
+/* 背景遮罩 */
+.db-modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* 弹框容器 */
+.db-modal{
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(15,23,42,.35);
+  padding: 20px 24px 16px;
+  width: 820px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+/* 头部标题 */
+.db-modal-header{
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+/* 表头+行 */
+.db-modal-table{
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.db-row{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* 外部数据库 | 适配状态 | 选择 */
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 14px;
+}
+
+.db-head{
+  background: #f9fafb;
+  color: #475569;
+  font-weight: 600;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.db-row + .db-row{
+  border-top: 1px solid #e5e7eb;
+}
+
+.db-row:hover{
+  background: #fafcff;
+}
+
+.db-row .col{
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 适配状态颜色 */
+.db-row .status.supported{
+  color: #10b981; /* 绿色：已支持 */
+}
+
+.db-row .status.pending{
+  color: #f59e0b; /* 黄色：对接中 */
+}
+
+/* 选择按钮（样式对齐图片：文本型） */
+.db-select{
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: default;
+}
+
+.db-select.enabled{
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+}
+
+.db-select.disabled{
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* 底部操作栏：按钮样式沿用 .toggle-btn / .toggle-btn.is-active */
+.db-modal-footer{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 960px){
+  .db-modal{
+    width: 100%;
+    margin: 0 12px;
+  }
+}
+
+/* —— 数据库配置弹框 —— */
+.db-config-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.db-config-modal {
+  width: 1000px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.db-config-header {
+  padding: 18px 24px;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+
+.db-config-body {
+  padding: 20px 24px;
+}
+
+.db-config-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.db-config-row .label {
+  color: #333;
+  font-weight: 500;
+}
+
+.db-config-row .value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.db-config-row .db-type {
+  font-weight: 600;
+}
+
+.db-config-link {
+  background: none;
+  border: none;
+  padding: 0;
+  /*font-size: 14px;*/
+  color: #1677ff;
+  cursor: pointer;
+}
+
+.db-config-row .control input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.db-config-row .control input:focus {
+  border-color: var(--primary, #1677ff);
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.12);
+}
+
+.db-config-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid #eee;
+}
+
+/* —— 调整“选择/新增配置”按钮样式为链接风格 —— */
+.db-modal .db-select.as-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: #1677ff;
+  cursor: pointer;
+}
+
+.db-modal .db-select.disabled {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: #b7b7b7;
+  cursor: not-allowed;
+}
+
+.filters select.active { color: #111827; }
+
+/* —— 新增：重置筛选按钮 —— */
+.filters .reset-btn {
+  min-width: auto;
+  height: 30px;
+  padding: 0 12px;
+}
+
+/* —— 新增：搜索输入框在有值时文字变黑 —— */
+.filters input.has-value {
+  color: #111827;
+}
+
+/* —— 新增：密码显隐按钮 —— */
+.db-config-row .control .pwd-wrap {
+  position: relative;
+}
+
+.db-config-row .control .pwd-wrap input {
+  width: 100%;
+  padding-right: 38px; /* 为眼睛图标预留空间 */
+}
+
+.db-config-row .control .pwd-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.db-config-row .control .pwd-eye:hover {
+  background: #f6f8fb;
+}
+
+.db-config-row .control .pwd-eye:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+

@@ -1,0 +1,1256 @@
+/* -------- Light look & feel (only variables that are actually used) -------- */
+.mm-root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e6eaf2;
+  --blue: #1677ff;
+  --green: #10b981;
+  --green-shadow: rgba(16, 185, 129, 0.28);
+  --danger: #ef4444;
+
+  width: 1250px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+  padding: 20px 24px 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, "Noto Sans CJK SC",
+    sans-serif;
+}
+
+/* -------- Topbar -------- */
+.mm-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+.mm-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 320px;
+}
+
+.mm-title {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+.mm-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mm-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* -------- Search -------- */
+.mm-search {
+  position: relative;
+}
+
+.mm-search-input {
+  width: 280px;
+  height: 38px;
+  padding: 0 12px 0 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mm-search-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+}
+
+.mm-search-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9aa3b2;
+  pointer-events: none;
+}
+
+/* -------- Buttons -------- */
+.mm-create-btn {
+  width: 120px;
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;     /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.25);
+  transition: transform 0.06s ease, filter 0.2s ease;
+  white-space: nowrap;
+}
+
+.mm-create-btn:active { transform: translateY(1px); }
+.mm-create-btn:hover  { filter: brightness(1.02); }
+
+.mm-spark {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+}
+
+/* Segmented Control：知识图谱 / 增强元数据 二选一 */
+.mm-toggle {
+  display: inline-flex;
+  background: #EAF2FF; /* 浅蓝底 */
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.15);
+  gap: 4px;
+}
+
+.mm-toggle-btn {
+  min-width: 108px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+}
+
+.mm-toggle-btn:active { transform: translateY(1px); }
+.mm-toggle-btn.is-active {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* -------- Section title -------- */
+.mm-section-title {
+  margin: 18px 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* —— 标题行与“可视化预览”同一排 —— */
+.mm-section-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 标题在左，按钮在右 */
+  gap: 12px;
+  margin: 18px 0 12px;            /* 取代 .mm-section-title 的外边距 */
+}
+
+.mm-section-bar .mm-section-title{ margin: 0; }
+
+/* 预览按钮：浅色风格 */
+.mm-preview-btn {
+  background: #EAF2FF;
+  color: #111827;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* -------- Table -------- */
+.mm-table {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ===== 仅控制“入库任务列表”区域滚动，不影响侧边栏/整页 ===== */
+.mm-table--scroll{
+  display: flex;
+  flex-direction: column;
+}
+
+/* 表头固定在上方，主体（数据行）内部滚动 */
+.mm-table--scroll .mm-thead{
+  flex: 0 0 auto;
+}
+
+/* 这里是关键：给数据区一个最大高度 + 内部滚动 */
+.mm-table--scroll .mm-tbody{
+  flex: 1 1 auto;
+  min-height: 0;
+
+  /* 视口自适应高度；根据你页面头部/段落高度预留一些空间 */
+  max-height: calc(100vh - 160px);
+
+  overflow: auto;
+}
+
+/* 细一点的滚动条（可选） */
+.mm-table--scroll .mm-tbody{
+  scrollbar-width: thin;                 /* Firefox */
+  scrollbar-color: #cfe0ff transparent;
+}
+.mm-table--scroll .mm-tbody::-webkit-scrollbar{
+  width: 8px;                            /* Chrome/Edge/Safari */
+}
+.mm-table--scroll .mm-tbody::-webkit-scrollbar-thumb{
+  background: #cfe0ff;
+  border-radius: 8px;
+}
+.mm-table--scroll .mm-tbody::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+
+.mm-thead,
+.mm-tr {
+  display: grid;
+  /* 入库任务 / 入库文件 / 上传时间 / 入库状态 / 操作 */
+  grid-template-columns: 1.6fr 1fr 0.9fr 0.9fr 1fr; /* 原来是 0.5fr，改成 1fr */
+  align-items: center;
+  gap: 12px;
+}
+
+.mm-thead {
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mm-th {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+.mm-tbody .mm-tr {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.mm-tbody .mm-tr:last-child { border-bottom: none; }
+
+.mm-td {
+  font-size: 14px;
+  color: var(--text);
+  min-width: 0; /* 允许内容在 grid 内收缩 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ✅ 状态徽章（入库中/入库完成/入库失败） */
+.mm-status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  border:1px solid transparent;
+  user-select:none;
+}
+.mm-status-badge.is-processing{
+  background:#EAF2FF;
+  color:#1d4ed8;
+  border-color:#cfe0ff;
+}
+.mm-status-badge.is-success{
+  background:#ECFDF5;
+  color:#047857;
+  border-color:#A7F3D0;
+}
+.mm-status-badge.is-failed{
+  background:#FEF2F2;
+  color:#B91C1C;
+  border-color:#FECACA;
+}
+
+/* （旧进度条样式保留，不再使用） */
+.mm-progress-wrap { display: flex; align-items: center; gap: 10px; }
+.mm-progress {
+  width: 100%;
+  height: 10px;
+  background: #eef2f7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mm-progress-bar { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+.mm-progress-text { font-size: 12px; color: var(--muted); min-width: 36px; text-align: right; }
+
+/* 操作 - 链接按钮 */
+.mm-link-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.mm-link-btn:hover { text-decoration: underline; }
+.mm-link-btn.danger { color: var(--danger); }
+
+/* 空状态 */
+.mm-empty {
+  padding: 20px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mm-empty.slim{ padding: 10px 12px; }
+
+/* ===== 弹框基础 ===== */
+.mm-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(17,24,39,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* 高于页面其它元素 */
+}
+
+.mm-modal{
+  width: 920px;
+  max-width: 92vw;
+  max-height: 84vh;
+  background: var(--panel, #fff);
+  border: 1px solid var(--border, #e6eaf2);
+  border-radius: var(--radius, 16px);
+  box-shadow: var(--shadow, 0 6px 20px rgba(17,24,39,0.08));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mm-modal-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border, #e6eaf2);
+}
+
+.mm-modal-title{
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.mm-modal-close{
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: #6b7280;
+}
+
+/* 默认弹窗主体（非预览） */
+.mm-modal-body{
+  padding: 16px 18px;
+  overflow: auto;
+  flex: 1 1 auto;
+}
+
+/* 底部 footer：右对齐，仅保留“确认入库” */
+.mm-modal-footer{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;  /* 右对齐 */
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== 预览弹窗（保持之前的铺满策略） ===== */
+.mm-modal--wide{
+  width: 85vw !important;
+  max-width: none !important;
+  height: 92vh !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+.mm-modal--wide .mm-modal-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  padding: 0 !important;   /* 去掉内边距，增大可视面积 */
+  overflow: hidden;
+}
+.mm-modal--wide .kb-scope,
+.mm-modal--wide .knowledge-graph-panel{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.mm-modal--wide .html-display{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.mm-modal--wide .html-display iframe{
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border: 0;
+  background: #fff;
+}
+.mm-modal--wide .user-input-section,
+.mm-modal--wide .answer-display{
+  display: none !important;
+}
+.mm-modal--wide .kb-scope{ padding: 0 !important; }
+
+/* 任务详情：在 wide 弹窗里恢复正常布局与内边距 */
+.mm-modal--wide .mm-modal-body.as-detail{
+  display: block !important;     /* 不要用预览的 flex */
+  padding: 16px 18px !important; /* 恢复内边距 */
+  overflow: auto !important;     /* 内容可滚动 */
+}
+
+/* 保障详情内容能吃满宽度（可选但稳妥） */
+.mm-modal--wide .mm-modal-body.as-detail .mm-task-view{
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ===== 表单/筛选区域 ===== */
+.mm-filter-row{
+  display: flex;
+  align-items: center;
+  gap: var(--gap, 12px);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.mm-field{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-label{
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mm-input, .mm-select{
+  height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  min-width: 220px;
+}
+
+.mm-input:focus, .mm-select:focus{ border-color: var(--blue); }
+
+/* ✅ 输入/选择禁用态（用于增强元数据下的指令框） */
+.mm-input:disabled,
+.mm-textarea:disabled,
+.mm-select:disabled{
+  background:#f3f4f6;
+  color:#9aa3b2;
+  cursor:not-allowed;
+  border-color:#e5e7eb;
+}
+.mm-disabled-tip{
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+/* 已选数量：贴在筛选行最右侧 */
+.mm-selected-pill{
+  margin-left: auto;               /* 顶到最右 */
+  background: #eaf2ff;
+  color: #111827;
+  border: 1px solid #cde0ff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 4px 10px rgba(22,119,255,0.15);
+}
+
+/* ===== 表格压缩态（适配弹框内） ===== */
+.mm-table--compact .mm-th,
+.mm-table--compact .mm-td{
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* ✅ 弹窗文件列表：使用自适应 4 列，确保“选择”列始终可见在最右侧 */
+.mm-table--compact .mm-thead,
+.mm-table--compact .mm-tr{
+  display: grid;
+  /* 文件名 | 类型 | 时间 | 选择(固定) */
+  grid-template-columns: minmax(220px, 1fr) minmax(90px, 0.7fr) minmax(120px, 0.8fr) 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 窄一点时继续收缩，但保留选择列 */
+@media (max-width: 1024px){
+  .mm-table--compact .mm-thead,
+  .mm-table--compact .mm-tr{
+    grid-template-columns: minmax(180px, 1fr) minmax(84px, 0.6fr) minmax(110px, 0.7fr) 56px;
+  }
+}
+@media (max-width: 640px){
+  .mm-table--compact .mm-thead,
+  .mm-table--compact .mm-tr{
+    grid-template-columns: minmax(140px, 1fr) minmax(80px, 0.6fr) minmax(100px, 0.7fr) 48px;
+  }
+}
+
+/* 文件名更长时，确保省略号工作 */
+.mm-table--compact .col-name{
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ✅ 选择列固定在最右且不裁剪内容 */
+.mm-table--compact .col-select{
+  overflow: visible;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* 明确一下复选框尺寸，避免不同浏览器渲染太小 */
+.mm-table--compact .col-select input[type="checkbox"]{
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* ===== 分页 ===== */
+.mm-pagination{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.mm-page-info{
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 轻量按钮复用你已有 .mm-link-btn、.mm-create-btn 风格 */
+.mm-link-btn:disabled{ opacity: 0.5; cursor: not-allowed; }
+.mm-create-btn:disabled{ opacity: 0.6; cursor: not-allowed; }
+
+/* 让“指令”输入框更大（更宽、更高） */
+.mm-filter-row > #ingest-instruction {
+  flex: 1 1 auto;   /* 占满剩余空间 */
+  width: 100%;
+  min-width: 0;     /* 覆盖通用的 220px 限制，允许拉伸 */
+  height: 44px;     /* 比原来更高一点 */
+  padding: 10px 14px;
+  font-size: 15px;  /* 字体稍微大一点，整体更显眼 */
+}
+
+/* 多行指令框：支持换行、可垂直拉伸 */
+#ingest-instruction.mm-textarea{
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 120px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;   /* 允许用户上下拉伸高度 */
+}
+
+/* 让标签与多行输入对齐顶部（只影响弹框里的这行） */
+.mm-filter-row .mm-label[for="ingest-instruction"]{
+  align-self: flex-start;
+  padding-top: 6px;
+}
+
+/* 预览底部按钮（仅预览弹窗用） */
+.mm-preview-close { background: var(--blue); color: #fff; }
+
+/* 1) 让弹窗几乎占满视口宽度与高度 */
+.mm-modal--wide{
+  width: 85vw !important;
+  max-width: none !important;
+  height: 92vh !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+.mm-modal--wide .mm-modal-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  padding: 0 !important;   /* 去掉内边距，增大可视面积 */
+  overflow: hidden;
+}
+
+/* 2) 解除页面级容器在弹窗内的宽度限制 */
+.mm-modal--wide .kb-layout{
+  width: 100% !important;
+  margin: 0 !important;
+  grid-template-columns: 1fr !important; /* 单列 */
+  gap: 0 !important;
+}
+
+/* 3) 面板根容器全拉满 */
+.mm-modal--wide .kb-scope,
+.mm-modal--wide .knowledge-graph-panel{
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+
+/* 4) 展示区占满剩余空间 */
+.mm-modal--wide .html-display{
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+
+/* 5) 让 iframe 真正 100% 铺满可视区 */
+.mm-modal--wide .html-display iframe{
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border: 0;
+}
+
+/* 6) 预览里通常只看图表：隐藏输入与答案 */
+.mm-modal--wide .user-input-section,
+.mm-modal--wide .answer-display{
+  display: none !important;
+}
+
+/* 已选数量：弱化文字，放在筛选行最右侧 */
+.mm-selected-hint{
+  margin-left: auto;      /* 顶到最右 */
+  color: var(--muted);    /* 弱化颜色 */
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 标题右侧按钮容器 */
+.mm-section-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* “工具配置”按钮的浅色风格（与预览一致） */
+.mm-config-btn{
+  background:#EAF2FF;
+  color:#111827;
+  box-shadow:0 6px 16px rgba(22,119,255,0.25);
+}
+.mm-wrench{ color:#111827; }
+
+/* 工具配置弹窗尺寸（普通弹窗即可，内容区域自适应滚动） */
+.mm-modal--tools{
+  width: 1000px;
+  max-width: 96vw;
+  max-height: 86vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* 弹窗主体为纵向布局，内部区域自适应 */
+.mm-tools-body{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:hidden; /* 让内容容器内部滚动 */
+}
+
+/* 工具类型 segmented 稍微紧凑些 */
+.mm-tools-toggle .mm-toggle-btn{ min-width: 120px; }
+
+/* 搜索输入铺满一行 */
+.mm-config-search .mm-search-input{
+  width:100%;
+}
+
+/* 内容容器：可滚动 */
+.mm-tools-content{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  padding:2px;
+}
+
+/* 平台/A2A 用的卡片网格，直接复用 MCPServer 的卡片样式 */
+.mm-tools-grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content:start;
+}
+
+/* ===== 工具配置弹窗：统一使用 MCP 工具的弹窗尺寸 ===== */
+.mm-modal--tools{
+  width: 85vw !important;
+  max-width: none !important;
+  height: 92vh !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 工具弹窗主体：充满高度，内部上下结构 */
+.mm-modal--tools .mm-modal-body.mm-tools-body{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  overflow: hidden; /* 由下层内容区滚动 */
+}
+
+/* 顶部 segmented 居中 */
+.mm-tools-toggle{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* 中部搜索框与 MCP 样式一致 */
+.mm-config-search{
+  width: min(720px, 100%);
+  margin: 0 auto 10px; /* 居中 */
+}
+
+/* 下部内容区 */
+.mm-tools-content{
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+}
+
+/* 平台/A2A 卡片的网格 */
+.mm-tools-grid{
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content: start;
+  width: 100%;
+}
+
+/* 让内嵌 MCPServer 在工具弹窗里也铺满 */
+.mm-modal--tools .mcpserver.embedded{
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.mm-modal--tools .mcpserver.embedded .mcpserver__main{
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 0;
+  padding: 0 2px;
+  overflow: auto;
+}
+
+/* MCP 卡片底部：状态+按钮 */
+.mm-modal--tools .mcpserver__status{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mm-modal--tools .mcpserver__status-left{
+  color: var(--muted, #6b7280);
+  font-size: 12.5px;
+  user-select: none;
+  pointer-events: none;
+}
+.mm-modal--tools .mcpserver__enable-btn{
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mm-modal--tools .mcpserver__enable-btn.primary{
+  background: var(--blue, #1677ff);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.22);
+}
+.mm-modal--tools .mcpserver__enable-btn.primary:hover{ filter: brightness(1.02); }
+.mm-modal--tools .mcpserver__enable-btn.cancel{
+  background: #fff;
+  color: #374151;
+  border-color: var(--border, #e5e7eb);
+}
+.mm-modal--tools .mcpserver__enable-btn.cancel:hover{ border-color: #cfd6e3; }
+
+/* ===== Actions（查看 / 下载 / 删除）优化 ===== */
+.mm-td.col-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  overflow: visible;
+  white-space: nowrap;
+}
+.mm-td.col-actions .mm-link-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:28px;
+  padding:0 10px;
+  border-radius:8px;
+  line-height:1;
+  text-decoration:none;
+  transition:background .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+.mm-td.col-actions .mm-link-btn:hover{
+  background:#EFF6FF;
+  text-decoration:none;
+}
+.mm-td.col-actions .mm-link-btn:active{ transform: translateY(1px); }
+.mm-td.col-actions .mm-link-btn:focus-visible{
+  outline:2px solid rgba(22,119,255,.35);
+  outline-offset:2px;
+  border-radius:8px;
+}
+.mm-td.col-actions .mm-link-btn.danger:hover{ background:#FEF2F2; }
+.mm-td.col-actions .mm-link-btn.danger:focus-visible{
+  outline:2px solid rgba(239,68,68,.35);
+  outline-offset:2px;
+}
+.mm-td.col-actions .mm-link-btn + .mm-link-btn{
+  position:relative;
+}
+.mm-td.col-actions .mm-link-btn + .mm-link-btn::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:1px;
+  height:14px;
+  background: var(--border);
+  pointer-events:none;
+}
+@media (max-width: 1140px){
+  .mm-td.col-actions{ gap:8px; }
+  .mm-td.col-actions .mm-link-btn{ height:26px; padding:0 8px; font-size:13px; }
+  .mm-td.col-actions .mm-link-btn + .mm-link-btn::before{ left:-4px; height:12px; }
+}
+@media (max-width: 820px){
+  .mm-td.col-actions{
+    flex-wrap: wrap;
+    row-gap:6px;
+  }
+  .mm-td.col-actions .mm-link-btn + .mm-link-btn::before{ display:none; }
+}
+
+/* === 操作列：表头与首个按钮文字左对齐 === */
+.mm-th.col-actions{ padding-left: 8px; }
+
+/* === 操作列：更紧凑的按钮间距与尺寸 === */
+.mm-td.col-actions{ gap: 6px; }
+.mm-td.col-actions .mm-link-btn{ padding: 0 8px; height: 28px; border-radius: 8px; }
+.mm-td.col-actions .mm-link-btn + .mm-link-btn{ position: relative; }
+.mm-td.col-actions .mm-link-btn + .mm-link-btn::before{
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 14px;
+  background: var(--border);
+  pointer-events: none;
+}
+.mm-td.col-actions .mm-link-btn:hover{ background:#EFF6FF; text-decoration: none; }
+.mm-td.col-actions .mm-link-btn:active{ transform: translateY(1px); }
+.mm-td.col-actions .mm-link-btn:focus-visible{ outline:2px solid rgba(22,119,255,.35); outline-offset:2px; }
+.mm-td.col-actions .mm-link-btn.danger:hover{ background:#FEF2F2; }
+.mm-td.col-actions .mm-link-btn.danger:focus-visible{ outline:2px solid rgba(239,68,68,.35); outline-offset:2px; }
+@media (max-width: 1140px){
+  .mm-td.col-actions{ gap: 4px; }
+  .mm-td.col-actions .mm-link-btn{ padding: 0 7px; height: 26px; font-size: 13px; }
+  .mm-td.col-actions .mm-link-btn + .mm-link-btn::before{ left: -2px; height: 12px; }
+}
+
+/* ====== 任务详情布局（查看弹窗） ====== */
+.mm-task-header{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:10px;
+}
+.mm-task-title{
+  font-size:18px; font-weight:700; line-height:1.3;
+  max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.mm-task-meta{ display:flex; align-items:center; gap:8px; }
+
+.mm-chip{
+  display:inline-flex; align-items:center;
+  padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600;
+  background:#f3f4f6; color:#374151; border:1px solid #e5e7eb;
+}
+.mm-chip.is-kb{ background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+.mm-chip.is-meta{ background:#eef2ff; color:#1d4ed8; border-color:#cfe0ff; }
+
+.mm-task-grid{
+  display:grid; grid-template-columns: 1.2fr 1fr; gap:12px; margin-bottom:12px;
+  align-items: stretch;
+}
+
+/* 卡片容器与标题 */
+.mm-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#fff;
+  padding:12px;
+}
+.mm-card-title{
+  font-weight:700; font-size:14px; margin-bottom:8px;
+}
+.mm-subtitle{
+  font-size:13px; color:#374151; margin:8px 0 6px; font-weight:600;
+}
+
+/* 只读大文本框（右侧入库指令） */
+.mm-card--instr{ display:flex; flex-direction:column; }
+.mm-card--instr .mm-textarea{
+  flex:1 1 auto;
+  min-height:320px;       /* 👉 入库指令纵向扩大 */
+}
+
+.mm-textarea{
+  width:100%;
+  min-height:160px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#f9fafb;
+  color:#111827;
+  resize:vertical;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* 文件列表（左侧「入库文件」） */
+.mm-file-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.mm-file-item{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 12px;
+  border-bottom:1px solid var(--border);
+}
+.mm-file-item:last-child{ border-bottom:none; }
+.mm-file-name{
+  min-width:0; flex:1 1 auto;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.mm-file-type{
+  margin-left:10px;
+  font-size:12px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:#eaf2ff;
+  color:#1d4ed8;
+  border:1px solid #cfe0ff;
+  white-space:nowrap;
+}
+
+/* 视觉分页（与截图一致的圆角小按钮） */
+.mm-pager{
+  display:flex; gap:8px; padding:10px 2px 2px;
+}
+.mm-pager button{
+  width:28px; height:28px;
+  border-radius:6px; border:1px solid var(--border);
+  background:#fff; color:#374151; cursor:pointer; font-weight:600;
+}
+.mm-pager button.active{
+  background:#1677ff; color:#fff; border-color:#1677ff;
+}
+
+/* 任务详情：单一状态行 + 文本 */
+.mm-detail-statusline{ margin-bottom:6px; }
+
+/* 等宽等风格的预格式文本（任务详情/失败原因） */
+.mm-pre{
+  margin: 6px 0 10px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#f9fafb;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mm-content{
+  flex: 1 1 auto;
+  min-height: 0;            /* 关键：允许子元素内滚动 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 仅控制“入库任务列表”区域滚动 ===== */
+.mm-table--scroll{
+  /* 让表格本身也变为列布局：表头固定，表体弹性 */
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;           /* 表格跟着主内容一起长 */
+  min-height: 0;
+}
+
+.mm-table--scroll .mm-thead{
+  flex: 0 0 auto;           /* 表头高度自适应，固定在上方 */
+}
+
+.mm-table--scroll .mm-tbody{
+  flex: 1 1 auto;           /* ✅ 表体吃满剩余高度 */
+  min-height: 0;            /* 允许内部滚动 */
+  overflow: auto;           /* 在这里滚动 */
+}
+
+/* （可选）滚动条细化 */
+.mm-table--scroll .mm-tbody{
+  scrollbar-width: thin;
+  scrollbar-color: #cfe0ff transparent;
+}
+.mm-table--scroll .mm-tbody::-webkit-scrollbar{ width: 8px; }
+.mm-table--scroll .mm-tbody::-webkit-scrollbar-thumb{
+  background: #cfe0ff; border-radius: 8px;
+}
+.mm-table--scroll .mm-tbody::-webkit-scrollbar-track{ background: transparent; }
+
+/* ===== 详情弹窗：更紧凑的间距与滚动列表 ===== */
+
+/* 卡片整体稍微紧凑 */
+.mm-card--dense {
+  padding: 10px; /* 原 12px */
+}
+
+/* 小标题更紧凑 */
+.mm-subtitle--tight {
+  margin: 6px 0 4px !important; /* 原 8px 0 6px */
+}
+
+/* 紧凑输入 */
+.mm-input--tight {
+  height: 32px;            /* 原 34px */
+  padding: 6px 10px;
+}
+
+/* 文件列表：默认显示 4 条高度，超出滚动 */
+.mm-file-list--scroll {
+  /* 估算单行高度 ~44-48px，这里用 48*4 = 192px，恰好 4 条 */
+  max-height: 192px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cfe0ff transparent;
+}
+.mm-file-list--scroll::-webkit-scrollbar { width: 8px; }
+.mm-file-list--scroll::-webkit-scrollbar-thumb {
+  background: #cfe0ff; border-radius: 8px;
+}
+
+/* 让列表项更紧凑但保持易读 */
+.mm-file-item {
+  padding: 10px 12px;       /* 原 12px 12px */
+  line-height: 20px;
+}
+
+/* 右侧入库指令：自身滚动、与左侧卡片平齐显示 */
+.mm-textarea--scroll {
+  flex: 1 1 auto;
+  min-height: 320px;        /* 与之前保持相近的默认高度 */
+  max-height: 420px;        /* 防止无限拉伸导致外层滚动 */
+  overflow: auto;           /* ✅ 独立滚动条 */
+  resize: vertical;         /* 允许用户按需拉高，但仍会内部滚动 */
+}
+
+/* 两列区域稍微缩小列间距，整体更紧凑 */
+.mm-task-grid {
+  gap: 10px;                /* 原 12px */
+}
+
+/* 卡片标题与内容间距更小 */
+.mm-card-title {
+  margin-bottom: 6px;       /* 原 8px */
+}
+
+/* 如果你想让右侧指令框的滚动条也细一点（可选） */
+.mm-textarea--scroll::-webkit-scrollbar { width: 8px; }
+.mm-textarea--scroll::-webkit-scrollbar-thumb {
+  background: #d7dee9; border-radius: 8px;
+}
+.mm-textarea--scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d7dee9 transparent;
+}
+/* 入库详情弹窗：入库文件列表更“厚”，允许两行文件名避免遮挡 */
+.mm-file-list--scroll {
+  /* 原来 192px（≈48*4），这里小幅提高，仍接近 4 条默认可见 */
+  max-height: 224px;
+  overflow: auto;
+}
+
+/* 每行略增高，文字可顶对齐显示两行 */
+.mm-file-item {
+  padding: 12px 12px;         /* 原 10/12 -> 稍微增加 */
+  align-items: flex-start;     /* 多行时顶部对齐 */
+}
+
+/* 文件名允许换行，最多展示两行，避免被遮挡 */
+.mm-file-name {
+  white-space: normal;         /* 取消 nowrap */
+  overflow: hidden;
+  display: -webkit-box;        /* 多行截断 */
+  -webkit-line-clamp: 2;       /* 最多两行 */
+  -webkit-box-orient: vertical;
+  line-height: 1.4;
+  overflow-wrap: anywhere;     /* very-long-words 也能断行 */
+}
+
+/* 徽标轻微下移对齐多行文本顶部 */
+.mm-file-type { 
+  margin-top: 2px;
+}
+
+/* 非 WebKit 兜底：限制两行高度，避免撑太高（可选） */
+@supports not (-webkit-line-clamp: 2) {
+  .mm-file-name { max-height: calc(1.4em * 2); }
+}
+
+.mm-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* 左标题/右按钮 */
+  gap: 10px;
+  /*margin-bottom: 6px;            !* 与下方状态行留间距 *!*/
+}
+
+/* Markdown 内容容器：用于任务详情中的 mm-pre--md */
+.mm-pre.mm-pre--md {
+  /* 保留原有 mm-pre 的视觉风格的同时，支持多行和表格 */
+  white-space: normal;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 12px 16px;
+  background-color: #f9fafb;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* 段落间距稍微拉开一点 */
+.mm-pre.mm-pre--md p {
+  margin: 0 0 6px;
+}
+
+/* 表格整体样式 */
+.mm-pre.mm-pre--md table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+
+/* 表头样式 */
+.mm-pre.mm-pre--md thead {
+  background-color: #f3f4f6;
+}
+
+/* 单元格边框和内边距 */
+.mm-pre.mm-pre--md th,
+.mm-pre.mm-pre--md td {
+  border: 1px solid #e5e7eb;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* 代码块稍微强调一下 */
+.mm-pre.mm-pre--md code {
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  background-color: #e5e7eb;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* 指令详情弹框 */
+.mm-modal--instruction {
+  max-width: 720px;
+}
+
+.mm-modal-body--instruction {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.mm-instruction-content {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mm-instruction-content p {
+  margin: 0 0 8px;
+}
+
+.mm-instruction-content ul,
+.mm-instruction-content ol {
+  padding-left: 1.5em;
+  margin: 0 0 8px;
+}

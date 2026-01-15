@@ -1,0 +1,278 @@
+/* 让面板占满 Sidebar 以外的两列（中 + 右），并建立垂直布局 */
+.page-layout > .ontology-panel {
+  grid-column: 2 / span 2;
+}
+
+.ontology-panel {
+  width: 100%;
+  height: 100%;      /* 跟随父容器高度 */
+  min-height: 0;     /* 允许子项在 flex 布局中收缩 */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px;
+  background: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+  overflow: auto;    /* 当内容溢出时本面板可滚动 */
+}
+
+/* 顶部条 */
+.ont-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.title-toggle button + button {
+  margin-left: 10px;
+}
+
+/* 中部画布 */
+.ont-canvas-instance {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  overflow: hidden; /* 避免内部绝对定位按钮造成视觉溢出 */
+}
+
+/* 右上角操作按钮区 */
+.ont-canvas-top-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+/* 空态提示 / iframe 容器 */
+.ont-empty {
+  font-size: 18px;
+  color: #adb3bf;
+  text-align: center;
+  /* padding: 12px 16px; */
+  user-select: none;
+}
+
+/* 当内部是 iframe 展示时，拉伸占满容器 */
+.ont-empty-has-iframe {
+  /* position: absolute; */
+  /* left: 0; */
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+
+/* 使 iframe 充满可视区域 */
+.ont-empty-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  border-radius: 0;
+}
+
+/* 通用按钮（含“刷新/开始提取/全屏”） */
+.toggle-btn {
+  min-width: 120px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.toggle-btn.is-active {
+  background: var(--blue, #1677ff);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* 刷新图标 */
+.sb-refresh-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* 窄屏占满 */
+@media (max-width: 980px) {
+  .page-layout > .ontology-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+.action-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.action-modal {
+  width: 860px;
+  max-width: 96vw;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+  padding: 24px 32px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.action-modal-body {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 320px;
+}
+
+/* 左侧拖拽上传区域 */
+.action-drop-area {
+  flex: 2;
+  border-radius: 18px;
+  border: 1px dashed #d0d7e2;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.action-drop-area-dragging {
+  border-color: var(--blue, #1677ff);
+  background: #eff6ff;
+}
+
+.action-drop-inner {
+  max-width: 380px;
+}
+
+.action-drop-icon {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+
+.action-drop-main {
+  font-size: 16px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.action-drop-sub {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* “点击上传” 蓝色链接 */
+.action-upload-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0 2px;
+  font-size: inherit;
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.action-file-panel {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-file-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.action-file-body {
+  flex: 1;
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.action-file-empty {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.action-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.action-file-item {
+  font-size: 14px;
+  color: #374151;
+  padding: 4px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.action-file-item:last-child {
+  border-bottom: none;
+}
+
+/* 底部按钮区 */
+.action-modal-footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* 小屏适配 */
+@media (max-width: 880px) {
+  .action-modal {
+    width: 100%;
+    margin: 0 12px;
+    padding: 20px 16px 16px;
+  }
+
+  .action-modal-body {
+    flex-direction: column;
+  }
+}

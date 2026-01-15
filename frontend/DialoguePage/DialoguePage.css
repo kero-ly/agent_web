@@ -1,0 +1,57 @@
+.white-theme {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  /* 新增：防止出现页面级滚动条（横向/纵向由内部面板接管） */
+  overflow: hidden;
+}
+
+.page-layout {
+  display: grid;
+
+  /* ✅ 新增：用变量管理展开/折叠两种列宽 */
+  --sidebar-col: calc(260px * 2 / 3);                     /* 展开时的侧栏列宽（≈173px） */
+  --sidebar-col-collapsed: calc(var(--sb-tab-visual, 28px) + 12px); /* 折叠时列宽=把手宽+余量 */
+
+  /* 变更：Sidebar = 变量；DialoguePanel 与 ExecPanel 等宽 */
+  grid-template-columns: var(--sidebar-col) 1fr 1fr;
+
+  gap: 14px;
+  height: calc(100vh - 56px); /* Adjust to fit under the top bar */
+  /* 新增：确保整页不出现底部滚动条 */
+  width: 100%;
+  overflow: hidden;
+
+  /* ✅ 新增：折叠/展开时列宽平滑切换 */
+  transition: grid-template-columns .22s ease;
+}
+
+/* ✅ 新增：当侧栏处于折叠态时，收窄第一列到“把手”宽度 */
+.page-layout:has(.sb-sidebar.is-collapsed) {
+  grid-template-columns: var(--sidebar-col-collapsed) 1fr 1fr;
+}
+
+/* Ensure the sidebar, dialogue, and exec panels are responsive */
+.page-layout > * {
+  min-height: 0; /* Prevent any container overflow */
+  /* 新增：防止子项被内容撑宽产生横向滚动 */
+  min-width: 0;
+}
+
+/* Adjust height of dialogue panel and execution panel */
+.dialogue-panel-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* 新增：防止被 Markdown 等长内容撑宽 */
+  min-width: 0;
+}
+
+.exec-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* 新增：防止被日志等长行撑宽 */
+  min-width: 0;
+}

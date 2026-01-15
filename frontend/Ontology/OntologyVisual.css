@@ -1,0 +1,19 @@
+/* 图形展示区：承载外部 HTML（Mermaid 等） */
+.kb-scope .html-display {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 280px;
+  height: auto;
+  overflow: hidden;
+  background: var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* 让 iframe 填满容器（与组件内内联样式互为兜底） */
+.kb-scope .html-display iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

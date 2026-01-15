@@ -1,0 +1,195 @@
+/* 轻量蓝系变量（沿用 ManagePage 的变量）
+   --chip: #eef4ff; 边框浅蓝：#d9e4ff; hover 更亮：#eaf2ff */
+
+/* 容器 */
+.kb-scope .kb-tree { }
+
+/* —— 搜索框（淡蓝底 + 细浅蓝边） —— */
+.kb-scope .kb-tree-search {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid #d9e4ff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: var(--chip);
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+.kb-scope .kb-search-ic { width: 16px; height: 16px; color: #64748b; }
+.kb-scope .kb-input {
+  border: none; outline: none; width: 100%; background: transparent; color: var(--text);
+  font-size: 14px;
+}
+.kb-scope .kb-tree-search:focus-within { box-shadow: 0 0 0 2px rgba(37,99,235,.12) inset; }
+
+/* —— 列表容器 —— */
+.kb-scope .kb-type-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.kb-scope .kb-type-item { background: transparent; border: none; }
+
+/* —— 组标题：整行胶囊（与文件行等宽），淡蓝底 + 浅蓝边 —— */
+.kb-scope .kb-type-hd {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%;                      /* 等宽关键 */
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d9e4ff;
+  background: var(--chip);
+  cursor: pointer;
+  line-height: 1;
+  appearance: none; -webkit-appearance: none;
+}
+.kb-scope .kb-type-hd:hover { background: #eaf2ff; border-color: #cfe0ff; }
+.kb-scope .kb-type-hd:focus-visible { outline: 2px solid rgba(37,99,235,.25); outline-offset: 2px; }
+
+.kb-scope .kb-caret { width: 16px; height: 16px; color: #64748b; transition: transform .18s ease; }
+.kb-scope .kb-caret.open { transform: rotate(180deg); }
+.kb-scope .kb-type-ic { width: 18px; height: 18px; }
+.kb-scope .kb-type-name { font-weight: 600; color: #1f2937; }
+.kb-scope .kb-count { color: var(--muted); font-weight: 500; }
+
+/* —— 子文件列表：去缩进，保证与标题同宽 —— */
+.kb-scope .kb-file-list {
+  list-style: none;
+  margin: 8px 0 0 0;     /* 与标题对齐 */
+  padding: 0;
+  display: flex; flex-direction: column; gap: 0; /* Remove gap between file items */
+}
+
+
+/* —— 文件行：整行、无边框、仅 hover 淡蓝底 —— */
+.kb-scope .kb-file {
+  display: flex; align-items: center;
+  width: 100%;                      /* 等宽关键 */
+  padding: 6px 12px;
+  border-radius: 999px;             /* 胶囊感（无边框） */
+  border: none;                     /* ✅ 不要边框 */
+  background: transparent;          /* 默认透明 */
+  cursor: pointer;
+
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background .18s ease, box-shadow .18s ease;
+}
+.kb-scope .kb-file:hover { background: var(--chip); }      /* 只有淡蓝底 */
+.kb-scope .kb-file:active { background: #eaf2ff; }
+
+/* 键盘可访问：使用内发光，不是边框 */
+.kb-scope .kb-file:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37,99,235,.15) inset;         /* 非边框式提示 */
+}
+
+/* 空状态 */
+.kb-scope .kb-file-empty { color: var(--muted); padding: 2px 0; }
+
+/* 文件行内的“名称”与“删除” */
+.kb-scope .kb-file { position: relative; }
+.kb-scope .kb-file-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 悬浮才显示的 × 删除按钮（右侧） */
+.kb-scope .kb-file-del {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ef4444;
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, background .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.kb-scope .kb-file:hover .kb-file-del {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kb-scope .kb-file-del:hover {
+  background: rgba(239, 68, 68, .08);
+  border-color: rgba(239, 68, 68, .35);
+}
+
+.kb-scope .kb-file-del:active { transform: scale(0.95); }
+.kb-scope .kb-file-del[disabled] {
+  color: #9ca3af; background: transparent; border-color: transparent; cursor: default;
+  opacity: .6;
+}
+
+/* 文件行内的“名称”与“删除” */
+.kb-scope .kb-file { position: relative; }
+.kb-scope .kb-file-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 悬浮才显示的 × 删除按钮（右侧） */
+.kb-scope .kb-file-del {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ef4444;
+  font-size: 16px; line-height: 1;
+  cursor: pointer;
+
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, background .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.kb-scope .kb-file:hover .kb-file-del {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kb-scope .kb-file-del:hover {
+  background: rgba(239, 68, 68, .08);
+  border-color: rgba(239, 68, 68, .35);
+}
+
+.kb-scope .kb-file-del:active { transform: scale(0.95); }
+.kb-scope .kb-file-del[disabled] {
+  color: #9ca3af; background: transparent; border-color: transparent; cursor: default;
+  opacity: .6;
+}
+
+.kb-scope .kb-file-del {
+  margin-left: auto;
+  width: 30px; height: 30px;  /* Increase the width and height */
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ef4444;  /* Red color for the delete icon */
+  font-size: 20px; line-height: 1;
+  cursor: pointer;
+
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s ease, background .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.kb-scope .kb-file:hover .kb-file-del {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kb-scope .kb-file-del:hover {
+  background: rgba(239, 68, 68, .08);
+  border-color: rgba(239, 68, 68, .35);
+}
+
+.kb-scope .kb-file-del:active { transform: scale(0.95); }
+.kb-scope .kb-file-del[disabled] {
+  color: #9ca3af; background: transparent; border-color: transparent; cursor: default;
+  opacity: .6;
+}

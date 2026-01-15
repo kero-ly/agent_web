@@ -1,0 +1,425 @@
+/* =============== 执行面板（浅灰底 + 绿色字配色） =============== */
+/* 保持你的布局不变，仅优化配色与细节，强调可读性与层次感 */
+
+/* 容器：不改变 aside.exec-panel 的定位，只增强细节与变量 */
+.exec-panel {
+  /* 主题变量（可按需微调） */
+  --border: #e6e9f1;
+  --surface: #f6f7fa;          /* 主浅灰底 */
+  --surface-2: #eef1f5;        /* 次级浅灰，用于渐变/边框 */
+  --ink-green: #155f4b;        /* 主文字绿（深绿，保证对比度） */
+  --ink-green-soft: #1a7b5d;   /* 次级绿（用于强调） */
+  --focus: #7ad9b3;            /* 交互/选中高亮 */
+  --shadow: rgba(16, 24, 40, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface) 100%);
+  border-left: 1px solid var(--border);
+
+  /* 新增：防止列内容把容器撑宽导致页面出现底部滚动条 */
+  min-width: 0;
+}
+
+/* 顶部标题与状态角标 */
+.exec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 6px;
+}
+
+.exec-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a4466;
+  letter-spacing: 0.2px;
+  /* 稍微提升锐度 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabs 容器与单个 Tab 按钮 */
+.exec-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exec-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 2px 10px 4px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7b8195;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+.exec-tab:hover:not(.active) {
+  color: #3a4466;
+  background: rgba(230, 233, 241, 0.5);
+}
+
+.exec-tab.active {
+  color: #0f6e4f;
+  background: #e8f7ef;
+  box-shadow: 0 0 0 1px #cdeee0;
+}
+
+.exec-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 状态角标 */
+.exec-badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* 角标三态（统一更柔和的灰/绿/红） */
+.exec-badge.idle {
+  color: #606a7d;
+  background: #f2f4f7;
+  border-color: #e4e8ef;
+}
+
+.exec-badge.running {
+  color: #0f6e4f;
+  background: #e8f7ef;
+  border-color: #cdeee0;
+}
+
+.exec-badge.error {
+  color: #8d2323;
+  background: #ffe9e9;
+  border-color: #ffd1d1;
+}
+
+/* 日志滚动区：浅灰底，柔和内边线与阴影，改为白天阅读友好 */
+.exec-scroll {
+  flex: 1;
+  overflow: auto;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 24, 40, 0.06),
+    0 1px 2px var(--shadow);
+  /* 顶/底轻微渐隐，避免首尾文字“贴边感” */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  /* 新增：防止内部内容撑宽 */
+  min-width: 0;
+}
+
+/* 可选：更优雅的滚动条（webkit） */
+.exec-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.exec-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.exec-scroll::-webkit-scrollbar-thumb {
+  background: rgba(26, 123, 93, 0.25); /* 绿调 */
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.exec-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(26, 123, 93, 0.45);
+}
+
+/* 日志正文：绿色字（深绿，保证在浅灰底上的可读性） */
+.exec-log {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--ink-green);      /* 绿色主文 */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;        /* 自动换行但保留换行符 */
+  word-break: break-word;
+  /* 提升细文本在浅底上的清晰度 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 可读性增强：时间戳/强调片段（如 [INFO]、路径）可选加深 */
+.exec-log b,
+.exec-log strong {
+  color: var(--ink-green-soft);
+}
+.exec-log em,
+.exec-log i {
+  color: #257c62;
+}
+
+/* 错误提示：轻量但醒目 */
+.exec-error {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #b42318;
+  padding: 6px 8px;
+  background: #fff5f5;
+  border: 1px solid #ffe1e1;
+  border-radius: 8px;
+}
+
+/* 选中文本：绿色半透明底，保持对比与不刺眼 */
+.exec-log ::selection {
+  background: rgba(122, 217, 179, 0.35); /* 与 --focus 协调 */
+}
+
+/* ========== 补充样式：白色主题容器 & Markdown 渲染区 ========== */
+
+/* 包裹容器：确保白底与文字清晰度（不影响内部 aside.exec-panel 的背景） */
+.white-theme {
+  background: #fff;
+  color-scheme: light;
+  height: 100%;
+}
+
+/* Markdown 容器（对应 <div class="exec-md">） */
+.exec-md {
+  padding: 12px 14px;
+  color: #3a4466; /* 与标题色系一致，保证对比度 */
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 段落与标题层次 */
+.exec-md p { margin: 0 0 10px; }
+.exec-md h1,
+.exec-md h2,
+.exec-md h3,
+.exec-md h4,
+.exec-md h5,
+.exec-md h6 {
+  color: #2f3a5c;
+  line-height: 1.35;
+  margin: 12px 0 8px;
+  font-weight: 700;
+}
+.exec-md h1 { font-size: 20px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.exec-md h2 { font-size: 18px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.exec-md h3 { font-size: 16px; }
+.exec-md h4 { font-size: 15px; }
+.exec-md h5 { font-size: 14px; }
+.exec-md h6 { font-size: 13px; color: #5b667f; }
+
+/* 列表 */
+.exec-md ul, .exec-md ol { margin: 8px 0 10px 20px; }
+.exec-md li { margin: 4px 0; }
+.exec-md ul ul, .exec-md ol ol { margin-top: 4px; margin-bottom: 4px; }
+
+/* 链接（绿调，与面板一致） */
+.exec-md a {
+  color: var(--ink-green-soft, #1a7b5d);
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: 2px;
+}
+.exec-md a:hover { color: #125e46; }
+
+/* 引用块 */
+.exec-md blockquote {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #f1f7f4;
+  border-left: 3px solid var(--focus, #7ad9b3);
+  color: #2e5b4a;
+  border-radius: 8px;
+}
+
+/* 水平分隔线 */
+.exec-md hr {
+  border: none;
+  height: 1px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, transparent, rgba(16,24,40,0.15), transparent);
+}
+
+/* 行内代码 */
+.exec-md :not(pre) > code {
+  /*background: #eef6f3;*/
+  /*background: transparent;*/
+  /*border: 1px solid #cdeee0;*/
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12.5px;
+  color: var(--ink-green-soft, #1a7b5d);
+}
+
+/* 代码块 */
+.exec-md pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface, #f6f7fa) 100%);
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 24, 40, 0.03),
+    0 1px 2px var(--shadow, rgba(16, 24, 40, 0.06));
+  border-radius: 10px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #234b3c; /* 深绿文字，和日志风格协调 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 新增：防止内部宽内容把列撑宽 */
+  max-width: 100%;
+}
+.exec-md pre code {
+  background: transparent; /* 避免与 pre 的背景叠加 */
+  border: 0;
+  padding: 0;
+}
+
+/* 代码块滚动条与日志保持一致 */
+.exec-md pre::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.exec-md pre::-webkit-scrollbar-track { background: transparent; }
+.exec-md pre::-webkit-scrollbar-thumb {
+  background: rgba(26, 123, 93, 0.25);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.exec-md pre:hover::-webkit-scrollbar-thumb { background: rgba(26, 123, 93, 0.45); }
+
+/* 表格（GFM） */
+.exec-md table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;          /* 防止大表格溢出 */
+  overflow-x: auto;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 24, 40, 0.06),
+    0 1px 2px var(--shadow, rgba(16, 24, 40, 0.06));
+  background: #fff;
+}
+.exec-md thead th {
+  background: var(--surface-2, #eef1f5);
+  color: #31415e;
+  font-weight: 600;
+}
+.exec-md th, .exec-md td {
+  padding: 8px 10px;
+  border: 1px solid var(--border, #e6e9f1);
+  text-align: left;
+  vertical-align: top;
+}
+.exec-md tbody tr:nth-child(odd) {
+  background: var(--surface, #f6f7fa);
+}
+
+/* 图片（响应式） */
+.exec-md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px var(--shadow, rgba(16, 24, 40, 0.06));
+  display: block;
+  margin: 8px 0;
+}
+
+/* 任务列表（GFM 格式的 [ ] / [x]） */
+.exec-md input[type="checkbox"] {
+  accent-color: var(--ink-green-soft, #1a7b5d);
+  transform: translateY(1px);
+  margin-right: 6px;
+}
+
+/* 选择高亮（与日志一致） */
+.exec-md ::selection {
+  background: rgba(122, 217, 179, 0.35);
+}
+
+/* 运行中角标：柔和呼吸动画（可选） */
+@keyframes exec-badge-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(122, 217, 179, 0.0); }
+  50% { box-shadow: 0 0 0 6px rgba(122, 217, 179, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(122, 217, 179, 0.0); }
+}
+.exec-badge.running {
+  animation: exec-badge-pulse 2.2s ease-in-out infinite;
+}
+
+/* 辅助：隐藏仅供无障碍读屏的文本（可在需要时配合 aria 使用） */
+.exec-panel .sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ===== 气泡容器：不改变原有内容样式，仅包一层“气泡”外观 ===== */
+.exec-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;           /* 给气泡组留点左右内边距 */
+}
+
+/* 单个气泡：与面板配色协调；不设 max-height，单条过长自然长高 */
+.exec-bubble {
+  background: #fff;
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 24, 40, 0.03),
+    0 1px 2px rgba(16, 24, 40, 0.06);
+  border-radius: 12px;
+
+  /* 让内部的 exec-log / exec-md 看起来是同一“气泡” */
+  padding: 8px 10px;
+}
+
+/* 保持与原有段落视觉一致（去掉气泡内段与气泡边缘的额外缝隙） */
+.exec-bubble .exec-log,
+.exec-bubble .exec-md {
+  padding-left: 4px;
+  padding-right: 4px;
+  margin: 0; /* 去除外层 margin，避免气泡内部出现多余间隙 */
+}
+.exec-bubble .exec-md p:last-child {
+  margin-bottom: 0;
+}
+
+/* “文字报告” Tab 下的占位文本样式 */
+.exec-report-placeholder {
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #3a4466;
+  white-space: pre-wrap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

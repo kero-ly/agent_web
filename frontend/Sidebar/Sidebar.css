@@ -1,0 +1,388 @@
+/* 只依赖父级 .white-theme 提供的 CSS 变量，其他样式完全组件内自洽 */
+.white-theme .sb-sidebar {
+  --sb-tab-visual: 28px; /* 折叠后保留在视图内的“把手”宽度 */
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  border: none;
+
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  position: relative;
+  transition: transform .22s ease;
+  will-change: transform;
+
+}
+
+/* ★ 包裹实际内容的容器，折叠时整体隐藏，仅保留把手按钮 */
+.sb-content{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sb-sidebar.is-collapsed .sb-content{
+  display: none;           /* 折叠后仅显示把手按钮 */
+}
+
+/* 展开→折叠时向左平移，露出把手 */
+.white-theme .sb-sidebar.is-collapsed {
+  transform: translateX(calc(-100% + var(--sb-tab-visual)));
+  overflow: hidden; /* 折叠时隐藏内部滚动条 */
+}
+
+/* 父级网格列已收窄时，不再需要位移 */
+.page-layout:has(.sb-sidebar.is-collapsed) .sb-sidebar {
+  transform: none;
+}
+
+.white-theme .sb-sidebar img{
+  max-width: 100%;
+  height: auto;
+}
+
+/* —— 全局折叠把手 —— */
+.sb-collapse-toggle{
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  z-index: 2;
+}
+.sb-collapse-toggle:hover{
+  background: #f6f8fb;
+  border-color: var(--border);
+}
+.sb-collapse-toggle:active{
+  transform: translateY(-50%) scale(0.98);
+}
+.sb-collapse-icon{
+  width: 16px;
+  height: 16px;
+  transition: transform .22s ease;
+}
+/* 折叠后，图标反向（显示“展开”方向） */
+.sb-sidebar.is-collapsed .sb-collapse-icon{
+  transform: rotate(180deg);
+}
+
+/* —— 主按钮 —— */
+.sb-primary-btn{
+  border:none;
+  background: var(--blue);
+  color:#fff;
+  border-radius: 999px;
+  padding:8px 12px;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow: 0 5px 14px rgba(22,119,255,0.22);
+  transition: filter .15s ease;
+}
+.sb-primary-btn:hover{ filter:brightness(1.05); }
+.sb-primary-btn:active{ filter:brightness(0.98); }
+.sb-new-chat{
+  width:100%;
+  display:flex; align-items:center; justify-content:center;
+  gap:6px; margin-bottom:8px;
+}
+.sb-plus{ transform:translateY(-1px); }
+
+/* —— 分区与标题 —— */
+.sb-section{ margin-top: 10px; padding: 6px 2px; }
+.sb-section + .sb-section { margin-top: 10px; }
+
+.sb-section-title{
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .01em;
+  margin: 6px 4px 8px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap: 8px;
+}
+
+/* 标题左侧：折叠按钮 + 文案 */
+.sb-section-left{
+  display:flex; align-items:center; gap:6px;
+  min-width: 0; /* 防止过长时撑开 */
+}
+.sb-section-label{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右侧操作区（如刷新按钮） */
+.sb-section-right{
+  display:flex; align-items:center; gap:6px;
+}
+
+/* —— 分区折叠按钮 —— */
+.sb-fold-btn{
+  display:grid; place-items:center;
+  width:22px; height:22px;
+  border:none; border-radius:8px;
+  background:transparent;
+  color: var(--muted);
+  cursor:pointer;
+  transition: background .15s ease;
+}
+.sb-fold-btn:hover{ background:#f6f8fb; }
+.sb-fold-icon{ width:14px; height:14px; transition: transform .2s ease; }
+.sb-fold-icon.is-open{ transform: rotate(90deg); }  /* 展开：变“v” */
+
+/* —— 分区内容容器 —— */
+.sb-section-body{
+  margin: 0 2px 2px;
+}
+.sb-section-body[hidden]{ display:none !important; }
+
+/* —— 刷新按钮 —— */
+.sb-refresh-btn{
+  display:grid; place-items:center;
+  width:24px; height:24px;
+  border-radius:8px; border:1px solid transparent;
+  background:transparent; color: var(--muted);
+  cursor:pointer; transition: background .15s ease, border-color .15s ease;
+}
+.sb-refresh-btn:hover{ background:#f6f8fb; border-color: var(--border); }
+.sb-refresh-icon{ width:16px; height:16px; }
+
+/* —— 胶囊块 —— */
+.sb-pill-btn{
+  width:100%; text-align:center;
+  padding:10px 12px;
+  border-radius:12px;
+  background: rgba(22,119,255,.08);
+  border: 1px solid rgba(22,119,255,.22);
+  color: var(--text);
+  font-size:13px; font-weight:600;
+  line-height:1.2; cursor:pointer;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  margin:6px 4px;
+}
+.sb-pill-btn:hover{ background: rgba(22,119,255,.12); border-color: rgba(22,119,255,.28); }
+.sb-pill-btn:active{ transform: scale(0.997); }
+
+/* —— 列表与条目 —— */
+.sb-agent-list{ margin:2px 4px 6px; }
+.sb-vstack{ display:flex; flex-direction:column; }
+.sb-gap-compact > * + *{ margin-top:6px; }
+
+.sb-item-btn{
+  width:100%;
+  display:flex; align-items:center;
+  gap:8px;
+  text-align:left;
+  padding:8px 10px;
+  border-radius:10px;
+  border:none;
+  background:#f8fafc;
+  color:var(--text);
+  font-size:12.5px; line-height:1.25;
+  cursor:pointer;
+  transition: background .15s ease, transform .05s ease;
+}
+.sb-item-btn:hover{ background:#eff4ff; }
+.sb-item-btn:active{ transform: scale(0.995); }
+
+.sb-item-icon{ width:16px; height:16px; color:#4b5563; }
+.sb-recent-item .sb-item-icon{ width:14px; height:14px; color:#9aa0a6; }
+
+/* —— 卡片壳 —— */
+.sb-card{
+  background: var(--card);
+  border-radius: 10px;
+  padding: 2px;
+  margin: 4px 2px 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  border:none;
+}
+
+/* —— 底部状态条 —— */
+.sb-sidebar-footer{
+  margin-top:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:8px;
+  border-top: 1px dashed var(--border);
+}
+.sb-status .sb-dot{
+  display:inline-block; width:6px; height:6px; border-radius:50%; background:#22c55e; margin-right:6px;
+}
+.sb-user{ display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; }
+.sb-avatar{
+  width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; box-shadow: 0 0 0 1px var(--border) inset;
+}
+.sb-avatar svg{ width:12px; height:12px; fill:var(--text); opacity:.85; }
+.sb-avatar--sm{ width:20px; height:20px; }
+.sb-avatar--sm svg{ width:11px; height:11px; }
+/* 让标题整块可点击（按钮化） */
+.sb-title-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 6px;
+  border:none;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  border-radius:8px;
+}
+.sb-title-toggle:hover{ background:#f6f8fb; }
+.sb-title-toggle:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+
+/* 原有标题容器保持左右分布 */
+.sb-section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* 小箭头：展开时旋转（已有 is-open 逻辑复用） */
+.sb-fold-icon{ width:14px; height:14px; transition: transform .2s ease; }
+.sb-fold-icon.is-open{ transform: rotate(90deg); }
+
+/* Sidebar.css 追加/覆盖样式：放在文件末尾，统一“未选中透明、选中才上色 + 悬浮动效” */
+
+/* 1) 主操作按钮：默认透明（描边），悬浮轻底色，按需可加 .is-active 变实色 */
+.sb-primary-btn{
+  background: transparent;               /* 未选中：透明 */
+  color: var(--blue);
+  border: 1px solid rgba(22,119,255,.45);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease, color .15s ease;
+}
+.sb-primary-btn:hover{
+  background: rgba(22,119,255,.08);      /* 悬浮：轻底色 */
+  border-color: rgba(22,119,255,.6);
+}
+.sb-primary-btn:active{ transform: scale(0.995); }
+.sb-primary-btn.is-active{
+  background: var(--blue);               /* 选中：当前主色 */
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(22,119,255,0.22);
+}
+
+/* 2) 胶囊导航按钮：默认透明，悬浮轻底色，选中上色 */
+.sb-pill-btn{
+  width: 100%;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: transparent;               /* 未选中：透明 */
+  border: 1px solid transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  margin: 6px 4px;
+}
+.sb-pill-btn:hover{
+  background: #f6f8fb;                   /* 悬浮：轻底色 */
+  border-color: var(--border);
+}
+.sb-pill-btn:active{ transform: scale(0.997); }
+.sb-pill-btn.is-active{
+  background: #f8fafc;                   /* 选中：当前背景色 */
+  border-color: rgba(22,119,255,.22);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+
+/* 3) 列表条目（最近会话等）：默认透明，悬浮轻底色，选中上色 */
+.sb-item-btn{
+  width: 100%;
+  display: flex; align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;               /* 未选中：透明 */
+  color: var(--text);
+  font-size: 12.5px; line-height: 1.25;
+  cursor: pointer;
+  transition: background .15s ease, transform .05s ease, box-shadow .15s ease;
+}
+.sb-item-btn:hover{ background: #f6f8fb; }   /* 悬浮：轻底色 */
+.sb-item-btn:active{ transform: scale(0.995); }
+.sb-item-btn.is-active,
+.sb-item-btn[aria-current="page"]{
+  background: #f8fafc;                   /* 选中：当前背景色 */
+  box-shadow: inset 0 0 0 1px rgba(22,119,255,0.12);
+}
+
+/* 图标尺寸（维持原设计） */
+.sb-item-icon{ width:16px; height:16px; color:#4b5563; }
+.sb-recent-item .sb-item-icon{ width:14px; height:14px; color:#9aa0a6; }
+
+/* 4) 折叠标题按钮原本已是透明且有 hover，这里保持不变 */
+/* Sidebar.css 末尾追加：选中态使用“原来每个都有的淡蓝底色” */
+
+/* 胶囊按钮（Agent库、MCP、记忆库等）——未选中透明，选中回到原先的淡蓝底色 */
+.sb-pill-btn.is-active{
+  background: rgba(22,119,255,.08);
+  border: 1px solid rgba(22,119,255,.22);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.sb-pill-btn.is-active:hover{
+  background: rgba(22,119,255,.12);
+  border-color: rgba(22,119,255,.28);
+}
+
+/* 最近会话条目——未选中透明，选中回到原先的淡蓝底色 */
+.sb-item-btn.is-active,
+.sb-item-btn[aria-current="page"]{
+  background: rgba(22,119,255,.08);
+  border: 1px solid rgba(22,119,255,.22);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.sb-item-btn.is-active:hover,
+.sb-item-btn[aria-current="page"]:hover{
+  background: rgba(22,119,255,.12);
+  border-color: rgba(22,119,255,.28);
+}
+
+/* “新对话”等主按钮如果也需要选中态，可统一为淡蓝底色 */
+.sb-primary-btn.is-active{
+  background: rgba(22,119,255,.08);
+  border: 1px solid rgba(22,119,255,.35);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.sb-primary-btn.is-active:hover{
+  background: rgba(22,119,255,.12);
+  border-color: rgba(22,119,255,.45);
+}

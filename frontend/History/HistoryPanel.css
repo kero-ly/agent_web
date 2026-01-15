@@ -1,0 +1,235 @@
+/* 让 HistoryPanel 占据主区 + 右侧预留列，填满剩余空间 */
+.page-layout > .history-page {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+
+/* 页面铺满与基础布局 */
+.history-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px;
+  background: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+/* —— 顶部：标题 + 搜索条在同一行，搜索靠右 —— */
+.history-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 标题在左，搜索在右 */
+  gap: 12px;
+}
+
+.history-header h1 {
+  margin: 0;                 /* 去掉底部外边距，垂直居中 */
+  font-size: 22px;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* 搜索条容器：取消卡片外观，只保留内联布局 */
+.history-toolbar {
+  display: flex;
+  align-items: center;
+  background: transparent;   /* 不要白底卡片 */
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  width: auto;               /* 不占满整行 */
+}
+
+.toolbar-left .search-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 输入框：标题关键字 */
+.search-group input[type="text"],
+.search-group input:not([type]) {
+  width: 360px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  background: #ffffff;
+  color: #0f172a;
+}
+.search-group input[type="text"]:focus,
+.search-group input:not([type]):focus {
+  border-color: #2563eb;
+}
+
+/* 日期“输入框”：创建时间 + date（横排，置灰的 label 在框里） */
+.search-group .time-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+.search-group .time-range .time-label {
+  color: #6b7280;
+  font-size: 13px;
+}
+.search-group .time-range input[type="date"] {
+  height: 34px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: #0f172a;
+}
+
+/* 放大镜按钮：不要外面的圆边框（无描边、无固定圆形） */
+.btn.icon {
+  border: none;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px;              /* 轻微的可点区域 */
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease, transform .05s ease;
+}
+.btn.icon:hover { background: #f6f8fb; }
+.btn.icon:active { transform: scale(0.98); }
+.btn.icon:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+/* 列表卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.history-table {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  width: 100%;
+  min-height: 60vh;
+}
+
+/* 调整列宽：让“会话内容”更长，时间列更紧凑 */
+.history-table .table-head,
+.history-table .table-row {
+  display: grid;
+  grid-template-columns: 1fr 180px 160px; /* ← 原来是 1fr 240px 200px */
+  gap: 10px;                               /* 缩小列间距，减少留白 */
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.history-table .table-head {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  color: #475569;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.history-table .table-row {
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #0f172a;
+}
+.history-table .table-row:hover { background: #fafcff; }
+
+.history-table .col.title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.history-table .col.time {
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+.history-table .col.action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-table .table-loading,
+.history-table .table-empty,
+.history-table .table-error {
+  padding: 24px 16px;
+  color: #6b7280;
+}
+
+/* 操作链接 */
+.link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 14px;
+}
+.link:hover { text-decoration: underline; }
+.link.danger { color: #e11d48; }
+.divider { color: #cbd5e1; }
+
+/* 分页 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.page-btn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+.page-btn:hover { background: #f8fafc; }
+.page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.page-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* 响应式 */
+@media (max-width: 960px) {
+  .history-table .table-head,
+  .history-table .table-row {
+    grid-template-columns: 1fr 160px 140px;
+  }
+  .search-group input[type="text"],
+  .search-group input:not([type]) {
+    width: 260px;
+  }
+}
+@media (max-width: 720px) {
+  .history-header { flex-direction: column; align-items: stretch; gap: 10px; }
+  .history-toolbar { justify-content: flex-end; }
+  .history-table .table-head,
+  .history-table .table-row { grid-template-columns: 1fr; }
+  .history-table .col.time,
+  .history-table .col.action { margin-top: 6px; }
+}

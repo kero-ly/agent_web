@@ -1,0 +1,86 @@
+.white-theme {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 420px; /* 左侧栏 / 主区 / (可选)右栏 */
+  gap: 14px;
+  height: calc(100vh - 86px);
+}
+
+/* 仅在 .kb-scope 内定义主题变量与基础排版（无全局污染） */
+.kb-scope {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --line: #e6eaf2;
+  --border: #e6eaf2;
+  --primary: #2563eb;
+  --chip: #eef4ff;
+  --shadow: 0 2px 6px rgba(0,0,0,.04);
+  --radius: 12px;
+
+  /* 关键：使主容器可占满视口高度，并把内容区压到下一行 */
+  min-height: 100vh;
+  display: flex;              /* 新增 */
+  flex-direction: column;     /* 新增 */
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial;
+}
+
+.kb-scope *, .kb-scope *::before, .kb-scope *::after { box-sizing: border-box; }
+
+/* 页面主体布局：左侧边栏 + 主内容 */
+.kb-scope .kb-layout {
+  /* 关键：去掉 1320px 限制，默认占满屏幕宽度 */
+  width: 100%;                /* 替换：原来是 min(1320px, calc(100% - 40px)) */
+  margin: 0;                  /* 去掉居中外边距 */
+  padding: 16px 20px;         /* 保留两侧内边距做呼吸感 */
+
+  display: grid;
+  grid-template-columns: 208px 1fr;
+  gap: 20px;
+
+  /* 关键：占满除 Topbar 外的剩余高度，并允许内部元素计算高度 */
+  flex: 1;                    /* 新增：让布局区填满垂直空间 */
+  min-height: 0;              /* 新增：配合子元素使用 height:100% 时不溢出 */
+}
+
+@media (max-width: 980px){
+  .kb-scope .kb-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* 创建知识库按钮样式 */
+.kb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  text-decoration: none; /* 防止按钮文本下划线 */
+}
+
+.kb-btn:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.kb-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4); /* focus效果 */
+}

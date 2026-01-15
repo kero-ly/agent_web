@@ -1,0 +1,67 @@
+# Database Configuration
+DATABASE:
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_pre_ping: true
+  pool_recycle: 3600
+  echo: false
+  connect_args:
+    connect_timeout: 10
+    application_name: "DataPilot"
+
+# Server Configuration
+SERVER:
+  host: "0.0.0.0"
+  port: 8005
+  debug: false
+  workers: 5
+  reload: false
+  # backend日志级别
+  log_level: "info"
+  backend_static_dir: "/data0/agent/res_dir/" # 后端将静态文件存放在该目录下
+  frontend_static_dir: "http://8.92.9.183:${SERVER.port}/static" # 前端通过该目录前缀可以访问到对应的文件
+  chinese_fonts: ["SimHei", "Microsoft YaHei", "PingFang SC", "WenQuanYi Zen Hei", "Noto Sans CJK SC", "Source Han Sans SC"]
+
+# File Storage Configuration
+STORAGE:
+  # RAG文件上传目录
+  rag_upload_dir: path_to_rag_upload_dir
+  # 最大文件大小 (MB)
+  max_file_size: 50
+  # 允许的kb文件类型
+  allowed_kb_extensions: [".md", ".pdf", ".json"]
+  # 允许的metadata文件类型
+  allowed_metadata_extensions: [".csv"]
+  # 文件处理超时时间 (分钟)
+  file_processing_timeout: 60
+  # 数据预处理服务配置
+  preprocess_service:
+    endpoint: "http://8.92.9.183:8192"
+    max_wait_time: 3600
+    poll_interval: 60
+
+# Logging Configuration
+LOGGING:
+  # 日志级别
+  level: "INFO"
+  # 日志格式
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {process} | {name}:{function}:{line} - {message}"
+  # 统一日志文件路径
+  file_path: "/data1/agent/logs/server.log"
+  # 日志文件大小限制 (MB)
+  max_file_size: 100
+  # 日志文件保留天数
+  retention_days: 30
+  # 是否输出到控制台
+  console_output: true
+  # 进程标识（用于区分主进程和子进程）
+  process_name: "main"
+  # 是否重定向第三方库的 stdout/stderr 输出
+  redirect_stdout_stderr: false
+  # 子进程专用配置
+  subprocess:
+    # 是否捕获第三方库输出
+    capture_third_party_output: true
+    # 第三方输出的日志级别
+    third_party_log_level: "DEBUG"

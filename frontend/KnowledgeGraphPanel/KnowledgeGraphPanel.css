@@ -1,0 +1,188 @@
+/* 知识图谱面板样式 */
+.kb-scope .knowledge-graph-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  width: 100%; /* 保证宽度自适应父级容器 */
+  max-width: 1200px; /* 限制最大宽度 */
+  margin: 0 auto; /* 居中显示 */
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+/* 图形展示区 */
+.kb-scope .html-display {
+  flex-grow: 1;
+  background: var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: auto;
+  height: 500px; /* 设置固定高度 */
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 用户输入区 */
+.kb-scope .user-input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.kb-scope .user-input-section input {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  outline: none;
+}
+
+.kb-scope .user-input-section input:focus {
+  border-color: var(--primary);
+}
+
+.kb-scope .user-input-section .send-btn {
+  background-color: var(--primary);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.kb-scope .user-input-section .send-btn:hover {
+  background-color: var(--primary);
+  opacity: 0.8;
+}
+
+/* 答案显示区 */
+.kb-scope .answer-display {
+  padding: 12px;
+  background: var(--chip);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px; /* 上边距，避免与输入区重叠 */
+}
+
+.kb-scope .answer-display p {
+  margin: 0;
+  text-align: center;
+}
+/* 让整块面板不超过一屏高（减掉外层间距），并在小屏时收缩 */
+.kb-scope .knowledge-graph-panel {
+  max-height: calc(100vh - 24px);
+}
+
+/* 图形区高度自适应一屏，兼容你原来的固定高度 */
+.kb-scope .html-display {
+  height: min(500px, 55vh); /* 取较小者，避免撑出一屏 */
+}
+
+/* 答案区在内容较多时允许滚动，避免挤出屏幕 */
+.kb-scope .answer-display {
+  max-height: 20vh;
+  overflow: auto;
+}
+
+/* 小屏优化（可选） */
+@media (max-width: 1024px) {
+  .kb-scope .knowledge-graph-panel {
+    padding: 12px;
+  }
+  .kb-scope .html-display {
+    height: min(420px, 50vh);
+    padding: 12px;
+  }
+}
+
+/* === Page 容器为 KG 时，允许内部子项计算高度 === */
+.white-theme .page-layout:has(> .kg-panel) {
+  min-height: 0; /* 关键：别把子项高度卡死 */
+}
+
+/* KG 作为网格子项：跨列 + 占满高度 + 允许子元素滚动 */
+.page-layout > .kg-panel {
+  grid-column: 2 / -1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* 主内容容器：成为滚动容器 + 居中悬空 + clamp 宽度（与 Chat/Create 保持一致） */
+.page-layout > .kg-panel .knowledge-graph-panel {
+  --content-pct: 72%;
+  width: clamp(65%, var(--content-pct), 75%);
+  margin: 0 auto;
+  padding: 12px 24px 24px;
+  max-width: none;         /* 覆盖你之前的 1200px 限制 */
+  flex: 1 1 auto;          /* 占满剩余高度 */
+  min-height: 0;           /* 关键：启用内部滚动 */
+  overflow: auto;          /* 开启滚动 */
+}
+
+/* 窄屏回退为 100% 宽 */
+@media (max-width: 1000px) {
+  .page-layout > .kg-panel .knowledge-graph-panel {
+    width: 100%;
+    padding: 8px 16px 20px;
+  }
+}
+
+/* ===== 内部区域的高度与滚动关系优化 ===== */
+
+/* 图形展示区占据剩余空间；不强行固定高度，交由父容器滚动 */
+.kb-scope .html-display {
+  flex: 1 1 auto;
+  min-height: 280px;     /* 给个合理的下限，避免太矮 */
+  overflow: hidden;      /* 自身不滚动，由外层 knowledge-graph-panel 滚动 */
+  height: auto;          /* 覆盖你之前的固定高度 */
+}
+
+/* 让 iframe 填满 html-display */
+.kb-scope .html-display iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 答案区/输入区都作为普通块元素，随内容撑开；超出由父滚动承接 */
+.kb-scope .answer-display {
+  max-height: none;   /* 取消固定上限，让父滚动接管；如需限制可改回 20vh */
+  overflow: visible;
+}
+
+/* 可选：让 Sidebar 也独立滚动（若还没加的话） */
+.page-layout > .sidebar {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+/* 覆盖居中，改为左对齐 —— 放在文件的最后 */
+.kb-scope .answer-display {
+  justify-content: flex-start; /* 横向靠左 */
+  align-items: flex-start;     /* 顶部对齐，可选 */
+}
+
+.kb-scope .answer-display p {
+  text-align: left;            /* 文本左对齐 */
+  white-space: pre-wrap;       /* 保留换行（你 JSX 里也写了，二者都可） */
+  margin: 0;
+  width: 100%;                 /* 让 <p> 吃满一行，避免内容宽度导致视觉“居中” */
+}

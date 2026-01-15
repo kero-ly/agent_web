@@ -1,0 +1,693 @@
+/* 让面板占满 Sidebar 以外的两列（中 + 右），并建立垂直布局 */
+.page-layout > .ontology-panel {
+  grid-column: 2 / span 2;
+}
+
+.ontology-panel {
+  width: 100%;
+  /* 原先 min-height: 100vh 会超过父容器 .page-layout 的固定高度，导致底部被挤没 */
+  height: 100%;      /* 跟随父容器高度 */
+  min-height: 0;     /* 允许子项在 flex 布局中收缩 */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px;
+  background: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+  overflow: auto;    /* 当内容溢出时本面板可滚动，避免底部输入栏不可见 */
+}
+
+/* ===== 顶部条 ===== */
+.ont-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 原来有 margin-bottom:10px，会与父容器 gap 叠加导致间距偏大，这里去掉额外外边距 */
+  margin: 0;
+}
+
+/* ===== 中部画布 ===== */
+.ont-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  /* 保持一个合理的最小高度，但允许在小屏时收缩，以便露出底部输入栏 */
+  min-height: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  /* 避免内部绝对定位按钮撑开造成视觉溢出 */
+  overflow: hidden;
+}
+
+.ont-empty {
+  font-size: 18px;
+  color: #adb3bf;
+  text-align: center;
+  padding: 12px 16px;
+  user-select: none;
+}
+
+/* 右上角的两个按钮 */
+.ont-canvas-top-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+/* 右下角下载按钮 */
+.ont-canvas-bottom-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+/* ===== 输出框 ===== */
+.ont-output {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  padding: 10px 12px;
+  min-height: 100px;
+  white-space: pre-wrap;
+  /* 移除多余的顶部外边距，交由父容器 gap 控制整体间距 */
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ===== 底部输入条 ===== */
+.ont-inputbar {
+  display: grid;
+  grid-template-columns: 1fr 180px 120px 44px;
+  gap: 8px;
+  align-items: center;
+  /* 作为底部固定高度区块，防止被上方内容覆盖或挤出 */
+  flex: 0 0 auto;
+}
+
+.ont-input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+.ont-input::placeholder { color: #9aa0a6; }
+
+.ont-select {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0 10px;
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  .page-layout > .ontology-panel {
+    grid-column: 1 / -1; /* 窄屏时占满 */
+  }
+  .ont-inputbar {
+    grid-template-columns: 1fr 150px 110px 44px;
+  }
+}
+
+/* ===== 通用按钮（包含“刷新”按钮） ===== */
+.toggle-btn {
+  min-width: 120px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+
+  /* 新增：让文字和图标在同一水平线上，并有间隔 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* 控制“刷新”和图标之间的间距 */
+}
+
+.toggle-btn.is-active {
+  background: var(--blue, #1677ff);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* 刷新图标样式（保证尺寸统一、水平居中） */
+.sb-refresh-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ===== 深度思考 Chip ===== */
+.da-chip-toggle {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.da-chip-toggle.is-on {
+  border: none;
+  background: var(--chip);
+  color: var(--blue, #1677ff);
+}
+
+/* 发送按钮 */
+.da-send-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--blue, #1677ff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, box-shadow 0.2s ease;
+}
+
+/* ===== “添加文件” 弹框 ===== */
+.ont-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.ont-modal {
+  width: 780px;
+  max-width: 92vw;
+  background: var(--bg, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ont-modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text, #111827);
+}
+
+/* 顶部三大按钮 */
+.ont-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ont-modal-tab {
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text, #111827);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ont-modal-tab::after {
+  content: "";
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  box-sizing: border-box;
+}
+
+.ont-modal-tab:hover {
+  border-color: var(--blue, #1677ff);
+}
+
+.ont-modal-tab.is-active {
+  border-color: var(--blue, #1677ff);
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.18);
+  background: #f2f8ff;
+}
+
+.ont-modal-tab.is-active::after {
+  border-color: var(--blue, #1677ff);
+  background: var(--blue, #1677ff);
+}
+
+.ont-modal-tab-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #eff6ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--blue, #1677ff);
+}
+
+/* 中部内容区域 */
+.ont-modal-body {
+  padding: 12px 0 8px;
+}
+
+/* 上传模式：拖拽区域 */
+.ont-upload-dropzone {
+  min-height: 380px;
+  border-radius: 10px;
+  border: 1px dashed var(--border, #e5e7eb);
+  background: #fbfcff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--muted, #6b7280);
+  padding: 24px 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.ont-upload-dropzone.is-dragover {
+  border-color: var(--blue, #1677ff);
+  background: #f0f7ff;
+}
+
+/* 修正类名，匹配 JSX 中的 .ont-upload-icon，并放大图标 */
+.ont-upload-icon {
+  font-size: 40px;
+}
+
+.ont-upload-tip {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ont-upload-link {
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.ont-upload-link:hover {
+  text-decoration: underline;
+}
+
+.ont-upload-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.ont-upload-file-name {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text, #111827);
+}
+
+/* 非上传模式时的占位空白框 */
+.ont-modal-placeholder {
+  min-height: 380px;
+  border-radius: 10px;
+  border: 1px dashed var(--border, #e5e7eb);
+  background: var(--card, #ffffff);
+}
+
+/* 底部按钮区域 */
+.ont-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .ont-modal {
+    width: 100%;
+    max-width: 96vw;
+    padding: 16px 16px 14px;
+  }
+  .ont-modal-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 提示词生成：本体描述区域 ===== */
+.ont-prompt-section {
+  min-height:380px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fbfcff;
+  box-sizing: border-box;
+  padding: 16px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ont-prompt-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text, #111827);
+}
+
+.ont-prompt-input {
+  flex: 1 1 auto;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text, #111827);
+  resize: none;
+  outline: none;
+}
+
+.ont-prompt-input::placeholder {
+  color: #9ca3af;
+}
+
+.ont-prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ont-gen-download {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue, #1677ff);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ont-gen-download:hover {
+  text-decoration: underline;
+}
+
+/* ===== E-R 图生成：提取指令区域 ===== */
+.ont-er-section {
+  min-height: 380px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #fbfcff;
+  box-sizing: border-box;
+  padding: 16px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ont-er-input {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--text, #111827);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ont-er-input::placeholder {
+  color: #9ca3af;
+}
+
+.ont-big-input {
+  width: 100%;
+  height: 72px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--text, #111827);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ont-big-input::placeholder {
+  color: #9ca3af;
+}
+
+.ont-er-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ont-er-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ont-er-field-label {
+  font-size: 14px;
+  color: var(--text, #111827);
+}
+
+/* 密码输入行：右侧带眼睛图标 */
+.ont-er-password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ont-er-password-input {
+  padding-right: 32px; /* 预留给眼睛按钮 */
+}
+
+.ont-er-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+
+/* ===== 元数据/知识显示配置 弹框 ===== */
+.ont-config-modal {
+  width: 900px;
+  max-width: 96vw;
+  background: var(--bg, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.ont-config-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ont-config-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text, #111827);
+}
+
+.ont-config-add-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+}
+
+.ont-config-add-link:hover {
+  text-decoration: underline;
+}
+
+.ont-config-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.ont-config-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ont-config-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ont-config-column-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text, #111827);
+}
+
+.ont-config-select-all {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  color: var(--blue, #1677ff);
+  cursor: pointer;
+}
+
+.ont-config-select-all:hover {
+  text-decoration: underline;
+}
+
+.ont-config-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ont-config-search-input {
+  flex: 1 1 auto;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--text, #111827);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.ont-config-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.ont-config-search-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: transparent;
+  background: #ffffff;
+}
+
+.ont-config-table-wrap {
+  margin-top: 8px;
+  flex: 1 1 auto;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #ffffff;
+  overflow: auto;
+}
+
+.ont-config-table {
+  width: 100%;
+  min-width: 400px;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--text, #111827);
+}
+
+.ont-config-table thead {
+  background: #f9fafb;
+}
+
+.ont-config-table th,
+.ont-config-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ont-config-op-cell {
+  text-align: center;
+}
+
+.ont-config-empty {
+  text-align: center;
+  padding: 20px 12px;
+  color: #9ca3af;
+}
+
+@media (max-width: 960px) {
+  .ont-config-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======= 让 Visualizer 在 ont-empty 内正确铺满（关键修复） ======= */
+.ont-empty {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.ont-empty > .html-display {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--line);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.ont-empty > .html-display iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}

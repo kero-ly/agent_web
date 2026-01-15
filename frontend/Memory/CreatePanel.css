@@ -1,0 +1,450 @@
+/* 让 CreatePanel 占据 page-layout 的第 2 列（不创建内层滚动容器） */
+.page-layout > .mm-root {
+  grid-column: 2 / -1;
+  width: 100%;
+}
+
+/* -------- Theme -------- */
+.mm-root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e6eaf2;
+  --border-strong: #d8deea;
+  --blue: #1677ff;
+  --blue-600: #2a6cfb;
+  --chip: #f6f9ff;
+  --shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+  --radius: 16px;
+  --gap: 18px;
+
+  width: 100%;
+  /* ✅ 不设置 height: 100% / min-height:100vh / overflow:hidden
+     这样滚动仍在最右边（外层），不会出现内层滚动条 */
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+  padding: 20px 24px 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, "Noto Sans CJK SC",
+    sans-serif;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------- Topbar -------- */
+.mm-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.mm-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 320px;
+}
+
+.mm-count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mm-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mm-search {
+  position: relative;
+}
+
+.mm-search-input {
+  width: 280px;
+  height: 38px;
+  padding: 0 12px 0 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mm-search-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+}
+
+.mm-search-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9aa3b2;
+  pointer-events: none;
+}
+
+.mm-create-btn {
+  width: 120px;
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.25);
+  transition: transform 0.06s ease, filter 0.2s ease;
+}
+
+.mm-create-btn:active { transform: translateY(1px); }
+.mm-create-btn:hover { filter: brightness(1.02); }
+.mm-spark { width: 14px; height: 14px; color: #fff; }
+
+/* -------- Cards Grid：铺满右侧，但不自带滚动 -------- */
+.mm-grid {
+  margin-top: 18px;
+  display: grid;
+
+  /* 自适应铺满右侧：卡片最小 280px，剩余空间用 1fr 均分 */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+
+  /* 不设置 overflow，不设置固定高度，滚动交给外层（保持最右滚动条） */
+  align-content: start; /* 多行时从上往下堆叠 */
+}
+
+/* 空状态 */
+.mm-empty {
+  grid-column: 1 / -1;
+  padding: 48px 12px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: #fafcff;
+}
+
+/* 卡片：随列宽自适应（删除固定宽度） */
+.mm-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  /* ❌ 不要固定宽度，交给网格列控制 */
+  /* width: 280px;  — 已删除 */
+  height: auto;
+  justify-content: space-between;
+  max-height: 400px;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mm-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.10);
+}
+
+.mm-pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #c6d4f9;
+  background: #e9f0ff;
+  border-radius: 50%;
+  left: 10px;
+  top: 10px;
+  box-shadow: 0 1px 0 #fff inset;
+}
+
+.mm-card-title {
+  margin: 3px 0 3px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.mm-desc-box {
+  border: 1px dashed var(--border-strong);
+  background: var(--chip);
+  border-radius: 14px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  user-select: none;
+}
+
+.mm-desc {
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mm-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.mm-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+}
+.mm-link:hover { text-decoration: underline; }
+
+.mm-dot { color: #c0c7d5; }
+
+/* -------- Modal -------- */
+.mm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.mm-modal {
+  width: min(300px, 92vw);
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(17, 24, 39, 0.35);
+  padding: 20px 20px 16px;
+}
+
+.mm-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 6px 2px 14px;
+}
+
+.mm-form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mm-label { font-size: 14px; color: #4b5563; }
+
+.mm-input,
+.mm-textarea {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-input:focus,
+.mm-textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+}
+
+.mm-textarea { resize: vertical; }
+
+.mm-modal-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.mm-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mm-btn.primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.25);
+}
+.mm-btn.primary:hover { filter: brightness(1.02); }
+
+.mm-btn.ghost {
+  background: #fff;
+  border-color: var(--border);
+  color: #374151;
+}
+.mm-btn.ghost:hover { border-color: var(--border-strong); }
+
+/* ====== 像 MCP 一样接管右侧主区域 ====== */
+/* 让 MemoryCreator 顶层容器占据 page-layout 的第 2 列，并具备列布局与高度伸展 */
+.page-layout > .mm-root {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;  /* 允许子元素产生滚动 */
+  height: 100%;
+  /* 外观：用你原有的变量 */
+  background: var(--panel, #ffffff);
+  border-radius: var(--radius, 16px);
+  box-shadow: var(--shadow, 0 6px 20px rgba(17, 24, 39, 0.08));
+}
+
+/* -------- Light look & feel -------- */
+.mm-root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e6eaf2;
+  --border-strong: #d8deea;
+  --blue: #1677ff;
+  --blue-600: #2a6cfb;
+  --chip: #f6f9ff;
+  --shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+  --radius: 16px;
+  --gap: 18px;
+
+  /* 关键改动：不要固定宽高，由父容器撑开，自身不滚动，把滚动交给内部网格 */
+  width: 100%;          /* ← 去掉原来的 1250px */
+  height: 100%;         /* ← 替代 min-height: 100vh */
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+  padding: 20px 24px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, "Noto Sans CJK SC",
+    sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;      /* 顶层不滚动，内部网格滚动 */
+}
+
+/* -------- Topbar 固定在顶部，不参与滚动 -------- */
+.mm-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  flex: 0 0 auto; /* 固定高度 */
+}
+
+/* ====== 右侧滚动容器 —— 完全对齐 MCP 的 main 思路 ====== */
+.mm-grid {
+  margin-top: 18px;
+  display: grid;
+  /* 自适应铺满右侧，用最小 280px 卡片宽 */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+
+  /* 关键：自身滚动，独立于 Sidebar */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+
+  /* 去掉这两条会影响铺满和滚动的旧样式 */
+  /* 删除：grid-template-columns: repeat(4, 1fr); */
+  /* 删除：max-height: 80vh; */
+}
+
+/* 空状态 */
+.mm-empty {
+  grid-column: 1 / -1;
+  padding: 48px 12px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: #fafcff;
+}
+
+/* 卡片：去掉固定宽度，让它随网格列宽自适应 */
+.mm-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  /* 删除：width: 280px; 让它跟随网格自适应 */
+  height: auto;
+  justify-content: space-between;
+  max-height: 400px;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mm-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.10);
+}
+
+/* 其余原样式保持不变（标题、描述、按钮、modal 等） */
+/* 回退：隐藏每张卡片左上角的小圆点 */
+.mm-pin {
+  display: none !important;
+}
+
+/* 放大 rag_name（卡片标题） */
+.mm-card-title {
+  font-size: 20px !important;  /* 原 18px，按需可改 20~24 */
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  margin: 6px 0 4px;
+}
+
+/* -------- 关联库表下拉列表样式 -------- */
+.mm-select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #fff;
+  color: var(--text);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.12);
+}

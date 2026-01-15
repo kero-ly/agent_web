@@ -1,0 +1,378 @@
+/* 让面板占满 Sidebar 以外的两列（中 + 右），并建立垂直布局 */
+.page-layout > .ontology-panel {
+  grid-column: 2 / span 2;
+}
+
+.ontology-panel {
+  width: 100%;
+  height: 100%;      /* 跟随父容器高度 */
+  min-height: 0;     /* 允许子项在 flex 布局中收缩 */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 24px;
+  background: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+  overflow-y: auto;   /* 页面过长时允许右侧滚动条滚动 */
+  overscroll-behavior: contain;
+}
+
+/* 顶部条 */
+.ont-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+/* 中部画布 */
+.ont-canvas-update {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  overflow: hidden; /* 避免内部绝对定位按钮造成视觉溢出 */
+}
+
+/* 右上角操作按钮区 */
+.ont-canvas-top-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+/* 空态提示 */
+.ont-empty {
+  font-size: 18px;
+  color: #adb3bf;
+  text-align: center;
+  /* padding: 12px 16px; */
+  user-select: none;
+}
+
+/* 通用按钮（含“刷新/开始提取/全屏”） */
+.toggle-btn {
+  min-width: 120px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .05s ease, box-shadow .15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.toggle-btn.is-active {
+  background: var(--blue, #1677ff);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22,119,255,0.25);
+}
+
+/* 刷新图标 */
+.sb-refresh-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ====== 实体修改区域样式 ====== */
+.entity-canvas-update {
+  place-items: start;           /* 顶部开始布局 */
+  padding: 0px;           /* 让内部内容不贴边 */
+  color: inherit;
+  flex: 1 1 auto;               /* 允许占满并随面板滚动 */
+  overflow: auto;               /* 内部也可滚动，避免外层被撑爆 */
+}
+
+.entity-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto
+}
+
+/* ✅ 改动点：把三个 .field（两个下拉 + 按钮组）放到同一行 */
+.entity-topbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr max-content; /* 下拉1 | 下拉2 | 按钮组 */
+  gap: 12px;
+  margin-bottom: 12px;
+  margin-top: 0px;
+  margin-right: 12px;
+  align-items: end; /* 让下拉与按钮在底部对齐，更整齐 */
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 14px;
+  color: #111827;
+  font-weight: 600;
+}
+
+/*.select {*/
+/*  width: 100%;*/
+/*  height: 36px;*/
+/*  border-radius: 8px;*/
+/*  border: 1px solid var(--border);*/
+/*  background: #fff;*/
+/*  padding: 0 10px;*/
+/*  color: #111827;*/
+/*  outline: none;*/
+/*}*/
+
+/* 仅在顶部栏统一高度：按钮与下拉等高，含边框 */
+.entity-topbar .select {
+  height: 36px;          /* 原本就有的话保留 */
+  box-sizing: border-box;
+}
+
+.entity-topbar .toggle-btn {
+  height: 36px;          /* 与下拉一致 */
+  border: 1px solid var(--border);  /* 与下拉的 1px 边框一致，视觉高度相同 */
+  box-sizing: border-box;
+}
+
+.select.is-placeholder {
+  color: #adb3bf;
+}
+
+/* 让“查看此实例 / 清除筛选”同一行 */
+.actions-under-selects {
+  margin-top: 4px;
+  align-items: flex-start;
+  flex-direction: row;          /* 关键：覆盖 .field 的列方向为行方向 */
+  gap: 8px;                     /* 两个按钮的水平间距 */
+}
+
+/* 仅缩窄该区域的按钮宽度 */
+.actions-under-selects .toggle-btn {
+  min-width: auto;               /* 取消通用最小宽度，随文本自适应 */
+  padding: 0 12px;
+}
+
+/* 下方左右布局 */
+.entity-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;           /* 让同一行两个列等高，便于水平对齐 */
+  flex: 1 1 auto
+}
+
+.entity-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;                   /* 新增：网格项自身拉伸，便于子项等高 */
+  min-height: 0;                  /* 新增：防止子项溢出时无法收缩 */
+}
+
+.entity-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* 让两个框在水平方向对齐：高度一致并填满父容器的轨道高度 */
+.entity-pre {
+  width: 100%;
+  min-height: 500px;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  line-height: 1.5;
+  padding: 12px 14px;
+  color: #111827;
+  white-space: pre-wrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;                 /* 新增：在列里占满剩余空间 */
+  box-sizing: border-box;         /* 新增：包含内边距与边框 */
+  margin: 0;                      /* 新增：消除 pre 的默认外边距差异 */
+}
+
+.entity-graph {
+  width: 100%;
+  min-height: 500px;
+  height: 100%;
+  background: #fff;
+  /* border: 1px solid var(--border); */
+  border-radius: 0px;
+  overflow: auto;
+  line-height: 1.5;
+  padding: 0px;
+  color: #111827;
+  white-space: pre-wrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;                 /* 新增：在列里占满剩余空间 */
+  box-sizing: border-box;         /* 新增：包含内边距与边框 */
+  margin: 0;                      /* 新增：消除 pre 的默认外边距差异 */
+}
+
+/* 新增：避免 SVG 内在高度把右侧容器撑大，保证两侧等高 */
+.entity-graph > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+/* 窄屏占满 */
+@media (max-width: 980px) {
+  .page-layout > .ontology-panel {
+    grid-column: 1 / -1;
+  }
+  .entity-grid {
+    grid-template-columns: 1fr;
+  }
+  /* ✅ 响应式：小屏下恢复为纵向排列，避免挤压换行 */
+  .entity-topbar {
+    grid-template-columns: 1fr;
+  }
+  .entity-topbar .select {
+    width: 100%;
+    max-width: none;
+  }
+  .actions-under-selects {
+    flex-wrap: wrap;
+  }
+}
+
+/* 1) 缩窄下拉列表宽度并保持左对齐（只影响实体区域顶部栏里的 select） */
+.entity-topbar .select {
+  width: 240px;
+  max-width: 240px;
+}
+
+/* 2) 让实例详情文本框内可以悬浮按钮（右上“在线编辑”） */
+.entity-pre {
+  position: relative;            /* 为绝对定位的按钮提供定位上下文 */
+}
+
+/* 编辑态下，文本编辑器需要拉伸铺满容器 */
+.entity-pre.is-editing {
+  align-items: stretch;
+  justify-content: stretch;
+  /* ✅ 预留底部空间给右下角操作按钮，避免覆盖输入内容 */
+  padding-bottom: 56px;
+}
+
+.detail-display {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* box-shadow: var(--shadow); */
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  overflow: hidden; /* 避免内部绝对定位按钮造成视觉溢出 */
+  flex: 1 1 auto;
+}
+
+/* 文本编辑器（读写态） */
+.entity-editor {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+/* 悬浮按钮：右上 在线编辑 */
+.floating-edit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* ✅ 新增：图区域右上角“全屏”悬浮按钮（仅在查看实例后渲染） */
+.floating-fullscreen {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;                   /* 保证覆盖 iframe/HTML */
+  min-width: auto;               /* 按钮宽度自适应文本 */
+  height: 30px;
+  padding: 0 12px;
+}
+
+/* 灰色占位提示文本 */
+.placeholder {
+  color: #adb3bf;
+  user-select: none;
+}
+
+/* 统一实例详情与图中位置的占位文字字号 */
+.entity-pre .placeholder,
+.entity-graph .placeholder {
+  font-size: 16px;
+}
+
+/* 让图区域可浮动右上角按钮 */
+.entity-graph {
+  position: relative;
+}
+
+/* 图上方右侧的按钮条：非绝对定位，不与内容重叠 */
+.entity-graph-top-actions {
+  position: static;              /* 关键：不再 absolute，参与正常文流 */
+  display: flex;
+  justify-content: flex-end;     /* 右对齐 */
+  gap: 8px;
+  margin-bottom: 8px;            /* 与下方 iframe/HTML 留出间距 */
+  z-index: 2;                    /* 保留层级，避免被内容覆盖 */
+}
+
+/* 新增：编辑区下方的行内操作按钮容器（移动进 pre 内并悬浮到底部右侧） */
+.entity-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.entity-pre .entity-edit-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;                  /* 右下角 */
+}
+
+/* 可选：让内部的两个按钮自适应宽度（与顶部栏一致的视觉） */
+.entity-pre .entity-edit-actions .toggle-btn {
+  min-width: auto;
+  padding: 0 12px;
+}

@@ -1,0 +1,451 @@
+/* 仅在 .kb-scope 内生效，复用 kb 的主题变量（与 Manage 页一致） */
+.kb-scope .create-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Section */
+.kb-scope .create-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.kb-scope .create-section + .create-section { margin-top: 0; }
+.kb-scope .create-section h4 {
+  margin: 4px 0 16px;
+  font-size: 16px;
+  color: var(--text);
+}
+.kb-scope .create-small-muted {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* source cards */
+.kb-scope .create-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+}
+@media (max-width: 1100px){ .kb-scope .create-card-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 600px){ .kb-scope .create-card-grid { grid-template-columns: 1fr; } }
+
+.kb-scope .create-source-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-align: left;
+}
+.kb-scope .create-source-card:hover { background: #fafcff; }
+.kb-scope .create-source-card.active { border-color: #93c5fd; background: #f0f7ff; }
+
+.kb-scope .create-radio {
+  position: absolute; right: 12px; top: 12px;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1px solid var(--border); background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.kb-scope .create-source-card.active .create-radio { background: var(--primary); border-color: var(--primary); }
+.kb-scope .create-source-card.active .create-radio::after {
+  content: ""; width: 10px; height: 10px; background: #fff; border-radius: 50%;
+}
+
+.kb-scope .create-row { display: flex; align-items: center; gap: 12px; }
+.kb-scope .create-icon { width: 28px; height: 28px; color: #4b5563; }
+.kb-scope .create-source-title { font-weight: 600; }
+.kb-scope .create-source-desc { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+/* Dropzone */
+.kb-scope .create-dropzone {
+  border: 2px dashed #60a5fa;
+  background: #f3f9ff;
+  border-radius: 12px;
+  padding: 48px 12px;
+  text-align: center;
+}
+.kb-scope .create-doc { width: 40px; height: 40px; color: #4b5563; margin: 0 auto 10px; }
+.kb-scope .create-dropzone p { margin: 6px 0; color: #374151; font-size: 14px; }
+.kb-scope .create-sub { color: var(--muted); font-size: 12px; }
+
+/* 按钮（与 kb 风格一致） */
+.kb-scope .create-btn-outline {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+.kb-scope .create-btn-outline:hover { background: #f9fafb; }
+
+/* Files */
+.kb-scope .create-files {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.kb-scope .create-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.kb-scope .create-files li:first-child { border-top: none; }
+.kb-scope .create-file-name {
+  margin-right: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kb-scope .create-file-size { color: var(--muted); font-size: 12px; }
+
+/* 操作按钮一行 */
+.kb-scope .create-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* 主按钮（与 kb 风格一致） */
+.kb-scope .create-btn-primary {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow);
+  transition: filter .15s ease;
+}
+.kb-scope .create-btn-primary:hover { filter: brightness(.98); }
+.kb-scope .create-btn-primary:disabled { opacity: .6; cursor: default; }
+
+/* 危险按钮：删除/清空 */
+.kb-scope .create-btn-danger {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #f1c3c3;
+  background: #fff;
+  color: #b42318;
+  box-shadow: var(--shadow);
+}
+.kb-scope .create-btn-danger:hover { background: #fff5f5; border-color: #ffcccc; }
+.kb-scope .create-btn-danger:disabled { opacity: .6; cursor: default; }
+
+/* 文件列表每行的右侧操作区（删除） */
+.kb-scope .create-files li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.kb-scope .create-file-actions { display: inline-flex; align-items: center; gap: 6px; }
+.kb-scope .create-file-del {
+  border: none;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.kb-scope .create-file-del:hover { background: #fff5f5; }
+
+/* 非文件源的占位提示 */
+.kb-scope .create-placeholder {
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: #fafcff;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* —— 顶部知识库状态条 —— */
+.kb-scope .create-rag-status { display: grid; gap: 12px; }
+.kb-scope .create-rag-line { display: flex; align-items: center; gap: 10px; }
+.kb-scope .create-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 8px; font-size: 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: #fff; color: #374151;
+}
+.kb-scope .create-badge.ok { border-color: #a7f3d0; background: #ecfeff; color: #047857; }
+.kb-scope .create-badge.warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+.kb-scope .create-rag-text { color: var(--text); font-size: 13px; }
+
+/* —— RAG 名称输入 —— */
+.kb-scope .create-rag-config {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.kb-scope .create-rag-config label { color: var(--text); font-size: 13px; }
+.kb-scope .create-input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  outline: none;
+}
+.kb-scope .create-input:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+.kb-scope .create-help { grid-column: 2 / span 1; font-size: 12px; color: var(--muted); }
+
+/* —— 上传过程信息 —— */
+.kb-scope .create-msg {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: #334155;
+}
+
+/* ===================== 追加：三分栏 + 底部按钮 + 紧凑布局 ===================== */
+/* 更紧凑的一屏展示（不改变按钮样式类名） */
+.kb-scope .create-main.create-compact {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  gap: 12px;
+}
+.kb-scope .create-main.create-compact .create-section { padding: 14px; }
+.kb-scope .create-main.create-compact .create-section h4 { margin-bottom: 10px; }
+
+/* 三分栏：主文件 / 辅助文件 / 指令（各占 1/3） */
+.kb-scope .create-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 1100px){ .kb-scope .create-three-grid { grid-template-columns: 1fr; } }
+
+.kb-scope .create-col-card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; box-shadow: var(--shadow); }
+.kb-scope .create-col-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; color:#111827; }
+
+/* 更矮的拖拽区，便于三列同屏 */
+.kb-scope .create-main.create-compact .create-dropzone { padding: 16px 10px; min-height: 150px; }
+.kb-scope .create-main.create-compact .create-dropzone .create-doc { width: 28px; height: 28px; }
+.kb-scope .create-dropzone-aux { background: #f8fafc; }
+
+/* 文件列表列内滚动，限制高度 */
+.kb-scope .create-col-card .create-files { max-height: 160px; overflow: auto; }
+
+/* 底部操作区（按钮样式类名不变） */
+.kb-scope .create-actions-bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  flex-wrap: wrap;
+}
+
+/* 行内操作按钮容器（选择文件等） */
+.kb-scope .create-actions-inline { display: inline-flex; gap: 10px; margin-top: 8px; }
+
+/* 用户指令文本域（仅本地存储，接口预留） */
+.kb-scope .create-textarea {
+  width: 100%;
+  min-height: 150px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+  resize: vertical;
+}
+
+/* 紧凑提示区 */
+.kb-scope .create-msg-compact { margin-top: 8px; font-size: 12px; line-height: 1.35; max-height: 160px; overflow: auto; }
+
+.kb-scope .create-three-grid { align-items: stretch; }
+
+.kb-scope .create-col-card { display: flex; flex-direction: column; height: 100%; }
+
+.kb-scope .create-dropzone,
+.kb-scope .create-textarea { flex: 1 1 auto; }
+/* ===================== 追加：数据库支持性两列表格 ===================== */
+.kb-scope .create-db-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.kb-scope .create-db-table thead th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kb-scope .create-db-table tbody td {
+  font-size: 14px;
+  color: var(--text);
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.kb-scope .create-db-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kb-scope .create-db-icon {
+  width: 20px;
+  height: 20px;
+  color: #4b5563;
+}
+/* === 让 CreatePanel 像 ChatPanel 一样在 ChatPage 的网格中占中+跨列 === */
+
+/* 使 CreatePanel 作为 .page-layout 的网格子项时，跨第2列到末列 */
+.page-layout > .create-panel {
+  grid-column: 2 / -1;
+  min-width: 0;
+  /* 移除任何外层边框/阴影的干扰感（与 ChatPanel 一致） */
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* 主内容容器：居中、72% 目标宽度（65%~75% clamp），与 ChatPanel 对齐 */
+.page-layout > .create-panel .create-main {
+  --content-pct: 72%;
+  width: clamp(65%, var(--content-pct), 75%);
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+  max-width: none; /* 覆盖 create-compact 里的 1200px 限制 */
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent; /* 让内部 section 卡片自己决定外观 */
+}
+
+/* 窄屏时占满 */
+@media (max-width: 1000px) {
+  .page-layout > .create-panel .create-main {
+    width: 100%;
+    padding: 8px 16px 28px;
+  }
+}
+
+/* 作为网格子项时可收缩，避免溢出 */
+.page-layout > .kb-scope { min-width: 0; }
+/* 仅在包含 create-panel 的页面使内容可滚动（不影响其它页） */
+.white-theme .page-layout:has(> .create-panel) {
+  /* 让子项能计算高度进行内部滚动 */
+  min-height: 0;
+}
+
+/* 让 CreatePanel 这个网格子项本身占满剩余高度，并为子元素滚动创造条件 */
+.page-layout > .create-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0; /* 关键：启用子元素 overflow */
+}
+
+/* 主内容区域：开启内部滚动 */
+.page-layout > .create-panel .create-main {
+  flex: 1 1 auto;
+  min-height: 0;     /* 关键 */
+  overflow: auto;    /* 开启滚动 */
+}
+
+/* 保持与 ChatPanel 一致的“跨列 + 居中悬空”布局（来自上条回复） */
+.page-layout > .create-panel {
+  grid-column: 2 / -1;
+  min-width: 0;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.page-layout > .create-panel .create-main {
+  --content-pct: 72%;
+  width: clamp(65%, var(--content-pct), 75%);
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+  max-width: none;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent;
+}
+@media (max-width: 1000px) {
+  .page-layout > .create-panel .create-main {
+    width: 100%;
+    padding: 8px 16px 28px;
+  }
+}
+/* —— 标题右侧：记忆类型切换（知识库 / 增强元数据） —— */
+.create-section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.create-memory-toggle{
+  display:inline-flex;
+  gap:6px;
+  padding:2px;
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:999px;
+}
+
+.create-toggle-btn{
+  border:none;
+  background:transparent;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:13px;
+  color:var(--muted);
+  cursor:pointer;
+}
+.create-toggle-btn.active{
+  background:#fff;
+  color:var(--text);
+  border:1px solid var(--border);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* meta 模式仅两列（文件上传 + 辅助文件） */
+.create-three-grid.two-cols{
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+@media (max-width:1100px){
+  .create-three-grid.two-cols{ grid-template-columns: 1fr; }
+}
